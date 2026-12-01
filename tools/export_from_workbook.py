@@ -4,6 +4,8 @@ Usage:  python tools/export_from_workbook.py path/to/9MM_Project_Outline_and_Tra
 Writes: data/dashboard.json (Step 12 engine, months 1-36, and headline results)
         data/lineage.json   (decision chart: nodes + register check marks + country verdicts)
 Reads cached values, so save the workbook in Excel (recalculated) before exporting.
+The 7-Eleven toggle data (key "l711": Singapore deltas for listing months 7/13/19/25 at 20/30 cans a store)
+comes from variant runs of Step 12 Inputs E71-E74 and is carried over unchanged; rerun it if the base changes.
 """
 import json, sys, os, datetime
 import openpyxl
@@ -39,6 +41,9 @@ def export(path):
         "c12": g("F32"), "c36": g("F34"), "npv10": g("F41")}
     stamp = os.path.basename(path) + " (exported " + datetime.datetime.now().strftime("%d %b %Y %H:%M") + ")"
     out["source"] = stamp
+    # keep the 7-Eleven listing scenarios (Singapore deltas from workbook variant runs; not recomputed here)
+    try: out["l711"] = json.load(open(os.path.join(ROOT, "data", "dashboard.json"))).get("l711")
+    except Exception: pass
     json.dump(out, open(os.path.join(ROOT, "data", "dashboard.json"), "w"), separators=(",", ":"))
 
     # decision chart: group check marks from the register tabs, verdict lines from the summary
