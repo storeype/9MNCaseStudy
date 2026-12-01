@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9MM Export Gates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a monthly operating dashboard for the export manager, graphics-desk restraint
+   IDEA a metro line: the 36-month plan is one line, each gate a station, the current month a train
+   PICTURE the gate line on top, then accounts vs plan and cash vs the €500k envelope, then production runs
+   COLOUR white ground, black ink; Spain red, Italy blue, Singapore black; status green / amber / red with words
+   TYPE Figtree 800 for titles and figures, Figtree for text
+   LAYOUT finding + figures + gate line, dashboard band, production, gate calendar, how it works, files */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111111,#eef0f3);--muted:light-dark(#5a6270,#a3abb8);--panel:light-dark(#f2f3f5,#171b22);--line:light-dark(#d9dce1,#2c323c);--es:#e6261f;--it:light-dark(#0a5cff,#5b93ff);--sg:light-dark(#111111,#d7dbe2);--ok:#00a05a;--warn:#ffb400;--bad:#e6261f;--track:light-dark(#111,#eef0f3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;text-wrap:balance;margin:0 0 12px}
+h1{font-size:clamp(32px,4.6vw,50px);letter-spacing:-.015em}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:19px}
+p{max-width:70ch}a{color:var(--it)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:4px solid var(--track);padding:8px max(5vw,16px)}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:18px;color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:0 18px}nav a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+.lead{font-size:19px;color:var(--muted);margin:0 0 20px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin:18px 0 6px}
+.f1{border-top:4px solid var(--track);padding:10px 2px}.f1 b{display:block;font-size:clamp(26px,3vw,36px);font-weight:800;white-space:nowrap}.f1 span{font-size:14px;color:var(--muted)}
+.fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#metro{height:190px;margin-top:10px}
+.metro text{font:600 13px Figtree,Arial,sans-serif;fill:var(--ink)}.metro .sub{font-weight:400;fill:var(--muted)}
+.metro .st{cursor:pointer}.metro .st:focus-visible circle{stroke:var(--it);stroke-width:5}
+.panel{background:var(--panel)}
+.hello{font-size:clamp(34px,5vw,56px);margin:0 0 6px}.intro{font-size:clamp(18px,2vw,22px);max-width:none;margin:0 0 16px}
+.ctrls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.ctrls label{background:var(--bg);padding:10px 12px;font-size:14px;font-weight:600;display:block}
+.ctrls output{float:right;font-weight:800;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin-top:8px;accent-color:var(--ink);height:28px}
+.opts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;margin:0 0 16px}.opts label{display:flex;gap:8px;align-items:center;min-height:44px}
+.opts input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:var(--bg);padding:14px 16px;border-top:6px solid var(--c)}
+.card h3{margin:0 0 4px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.badge{font-size:13px;font-weight:800;padding:3px 8px;color:#111;white-space:nowrap}
+.b-ok{background:var(--ok);color:#fff}.b-warn{background:var(--warn)}.b-bad{background:var(--bad);color:#fff}.b-pre{background:var(--line);color:var(--ink)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:15px;margin:8px 0}.kv b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.act{font-size:15px;margin:8px 0 0;border-left:4px solid var(--c);padding-left:10px}
+.charts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.box{background:var(--bg);padding:14px 16px}.box h3{margin-bottom:2px}.box p{font-size:14px;color:var(--muted);margin:0 0 6px}
+#acc{height:330px}#cash{height:330px}#prod{height:300px}
+.ax{font:12.5px Figtree,Arial,sans-serif;fill:var(--muted)}.axl{font:600 13px Figtree,Arial,sans-serif;fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:6px 0 0}.legend i{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:6px;background:var(--c)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.now td{background:var(--panel);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.cols3 p{font-size:15px}
+details{background:var(--bg);padding:10px 14px;margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:32px}
+textarea{width:100%;min-height:120px;font:15px ui-monospace,Consolas,monospace;padding:8px;background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+button{font:600 16px Figtree,Arial,sans-serif;min-height:44px;padding:0 16px;background:var(--ink);color:var(--bg);border:0;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--it);outline-offset:2px}
+.note{font-size:14px;color:var(--muted)}.sample{font-size:13px;color:var(--muted);margin:8px 0 0}
+footer{border-top:4px solid var(--track);font-size:14px;color:var(--muted)}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:900px){.ctrls{grid-template-columns:repeat(2,minmax(0,1fr))}.charts,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.cards,.cols3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}#metro{height:150px}}
+.up{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:2px solid var(--ink);color:var(--ink);font-weight:600;cursor:pointer;margin:4px 0}.up input{position:absolute;opacity:0;width:1px;height:1px}.up:focus-within{outline:3px solid var(--it)}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="#top">9MM · Export gates</a>
+<nav><a href="#dash">Dashboard</a><a href="#production">Production</a><a href="#gates">Gate calendar</a><a href="lineage.html">Decision chart</a><a href="#how">How it works</a><a href="#files">Files</a></nav></div></header>
+
+<section class="band" id="top"><div class="wrap">
+<h1>Spend follows the gates: three markets from July 2027, payback in month 36</h1>
+<p class="lead">Spain, Italy and Singapore launch together on one export manager and €285k of the €500k envelope. The plan has no payback slack, so every month the question is the same: are accounts on track for the next gate, and does the next production run fit the demand?</p>
+<div class="figs">
+<div class="f1"><b id="hPeak">€271k</b><span>peak cash need, months 16–17</span></div>
+<div class="f1"><b id="hPb">Month 36</b><span>portfolio payback (limit 36)</span></div>
+<div class="f1"><b id="hRoi">185%</b><span>return at run-rate (hurdle 15%)</span></div>
+<div class="f1"><b>≥ 60%</b><span>of planned accounts at Gate B, month 12</span></div>
+</div>
+<div class="fig metro" id="metro" role="img" aria-label="Gate line from Phase 0 to month 36"><svg></svg></div>
+<p class="note">Tap a station to jump the dashboard to that month. Month 1 = July 2027; Phase 0 runs December 2026 – June 2027.</p>
+</div></section>
+
+<section class="band panel" id="dash"><div class="wrap">
+<h2 class="hello">Hello, export manager.</h2>
+<p class="intro" id="intro"></p>
+<div class="ctrls">
+<label>Month <output id="mv"></output><input type="range" id="m" min="1" max="36" step="1" value="12"></label>
+<label>Spain accounts vs plan <output id="ev"></output><input type="range" id="fe" min="30" max="150" step="5" value="100"></label>
+<label>Italy accounts vs plan <output id="iv"></output><input type="range" id="fi" min="30" max="150" step="5" value="100"></label>
+<label>Singapore accounts vs plan <output id="sv"></output><input type="range" id="fs" min="30" max="150" step="5" value="100"></label>
+</div>
+<div class="opts">
+<label><input type="checkbox" id="shift" checked> Move marketing from markets below the 60% floor to markets ahead of plan</label>
+<label><input type="checkbox" id="exit" checked> Exit a market below 40% at Gate B</label>
+<label style="flex:1 1 18em">Assumed account response to marketing <output id="rv" style="font-weight:800;margin-left:auto"></output><input type="range" id="resp" min="0" max="0.6" step="0.1" value="0" style="max-width:12em"></label>
+</div>
+<div class="cards" id="cards"></div>
+<div class="charts">
+<div class="box"><h3>Active accounts against the gate lines</h3><p>Solid: simulated actuals. Dashed: plan. Shaded: the 60–100% band; below 40% at month 12 means exit.</p><div class="fig" id="acc"><svg></svg></div></div>
+<div class="box"><h3>Cumulative cash against the envelope</h3><p>Portfolio, after working capital. The plan bottoms at −€271k and turns positive in month 36.</p><div class="fig" id="cash"><svg></svg></div>
+<div class="legend"><span style="--c:var(--ink)"><i></i>Simulated</span><span style="--c:var(--muted)"><i style="background:repeating-linear-gradient(90deg,var(--muted) 0 6px,transparent 6px 10px)"></i>Plan</span><span style="--c:var(--bad)"><i></i>−€500k envelope</span></div></div>
+</div>
+<p class="sample">Plan figures: <span id="dsrc">workbook v9, Step 12 engine (round 18)</span>. <label class="up">Update from the v9 workbook<input type="file" id="wbf" accept=".xlsm,.xlsx"></label> <span id="wbm"></span><br> The account sliders simulate actuals until real sell-out data arrive; paste them below. The marketing response is an assumption, not in the workbook (0 = the workbook).</p>
+<details><summary>Paste actual active accounts (month, Spain, Italy, Singapore)</summary>
+<p class="note">One row per month, comma-separated. The latest row sets each market's ratio to plan and moves the dashboard to that month.</p>
+<textarea id="paste" spellcheck="false">month,spain,italy,singapore
+1,25,18,4
+2,49,37,8</textarea>
+<p><button type="button" id="apply">Apply actuals</button> <button type="button" class="ghost" id="reset">Reset to plan</button> <span id="pmsg" class="note"></span></p></details>
+</div></section>
+
+<section class="band" id="production"><div class="wrap">
+<h2>Production runs: order two months ahead, keep cover under four months</h2>
+<p class="lead" id="plead"></p>
+<div class="two">
+<div><div class="fig" id="prod"><svg></svg></div>
+<div class="legend"><span style="--c:var(--es)"><i></i>Spain</span><span style="--c:var(--it)"><i></i>Italy</span><span style="--c:var(--sg)"><i></i>Singapore</span><span style="--c:var(--warn)"><i></i>Run arrives (60,000 cans)</span></div></div>
+<div><table id="runs"></table>
+<p class="note">Rule: a run of 60,000 cans (the case's run size) arrives whenever stock would fall below two months of demand; it is ordered two months earlier (production + rail to Koper for Singapore). Cover above four months leaves under two-thirds of the 12-month shelf life at retail and is flagged.</p></div>
+</div></div></section>
+
+<section class="band panel" id="gates"><div class="wrap">
+<h2>Gate calendar</h2>
+<p class="lead">Status uses the simulated accounts; the highlighted row is the selected month's next gate.</p>
+<div class="scroll"><table class="stack" id="gtab"></table></div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+<h2>How it works</h2>
+<div class="cols3">
+<div><h3>One engine, recomputed here</h3><p>The page holds the Step 12 monthly plan per market: new and active accounts, volume, contribution and every cost line. Changing a slider rescales new accounts, recomputes active accounts with 2% monthly churn, and scales volume, contribution and working capital with them.</p></div>
+<div><h3>Two monthly decisions</h3><p>Marketing: release each quarter's budget to markets on track, hold discretionary spend below the 60% floor, stop new spend below 40%. Production: when to order the next 60,000-can run so stock never runs short and never ages past a third of its shelf life.</p></div>
+<div><h3>Gates set the stakes</h3><p>Gate A (April 2027) releases production; Gate B (month 12) decides continue or exit; the 7-Eleven gate (month 13) decides whether Singapore scales. Management takes the gate calls; the export manager runs the months between them.</p></div>
+</div>
+<p class="note">Simplifications: logistics tiers and the Step 4 factor are held at plan; the exit rule stops a market's flows after month 12 with a wind-down charge (Spain €15k, Italy €12k, Singapore €8k); the 7-Eleven listing is shown as a gate, not modelled (with it: Singapore payback 33, portfolio 34, peak €334k).</p>
+</div></section>
+
+<section class="band panel" id="files"><div class="wrap">
+<h2>Project files</h2>
+<div class="cols3">
+<div><h3>Master workbook (v9)</h3><p>All inputs, the 120-month engine, scenarios, gate tracker (Step 10 block G) and the sources, assumptions and issues register.</p></div>
+<div><h3>Report</h3><p>Steps 1–14 from market screening to the monthly implementation plan; due 7 December 2026.</p></div>
+<div><h3>Presentation</h3><p>The deck built from the detailed outline, with this dashboard as the live demo.</p></div>
+</div>
+<p class="note">The decision chart traces every input to the per-country verdict: <a href="lineage.html">open the decision chart</a>. Downloads are added to the repository’s downloads folder.</p>
+</div></section>
+<footer class="band"><div class="wrap">KEDGE BC1 · Group 3 – Luis Daniel Casas Colmenares, Matthieu Roubaud, Srikar Silveru, Peter Storey · Draft, 1 December 2026.</div></footer>
+<script>
+{
+let D={"es":{"new":[26.6,26.6,26.6,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2,53.2],"act":[26.6,52.6,78.2,129.8,180.3,229.9,278.5,326.1,372.7,418.4,463.2,507.1,550.1,592.3,633.6,674.1,713.8,752.7,790.8,828.2,864.8,900.6,935.8,970.2,1004.0,1037.1,1069.5,1101.3,1132.4,1163.0,1192.9,1222.2,1250.9,1279.0,1306.6,1333.7],"vol":[2871.0,4434.1,5965.9,10338.1,13372.4,16346.0,19260.1,22116.0,24914.7,27657.4,30345.3,32979.5,35560.9,38090.7,40570.0,42999.6,45380.6,47714.1,50000.8,52241.9,54438.1,56590.3,58699.6,60766.6,62792.3,64777.5,66723.0,68629.6,70498.0,72329.1,74123.6,75882.1,77605.5,79294.5,80949.6,82571.7],"con":[901.2,1391.8,1872.7,3671.0,4748.4,5804.3,6839.1,8269.5,9316.0,10341.5,11346.5,12331.5,13296.7,14242.7,15169.7,16078.2,16968.5,17841.0,18696.0,19534.0,20355.2,21159.9,21948.6,22721.5,23478.9,24221.2,24948.7,25661.6,26360.2,27044.9,27715.9,28373.4,29017.8,29649.3,30268.2,30874.7],"hr":[5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1,5782.1],"mkt":[3800.0,3800.0,3800.0,3800.0,3800.0,3800.0,2533.3,2533.3,2533.3,2533.3,2533.3,2533.3,2416.7,2416.7,2416.7,2416.7,2416.7,2416.7,2416.7,2416.7,2416.7,2416.7,2416.7,2416.7,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0],"open":[921.1,921.1,921.1,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2,1842.2],"oneoff":[7333.3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"risk":[1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7,1038.7],"other":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"dwc":[4253.2,2315.6,2269.3,6477.1,4495.1,4405.2,4317.1,4230.7,4146.1,4063.2,3981.9,3902.3,3824.2,3747.8,3672.8,3599.3,3527.4,3456.8,3387.7,3319.9,3253.5,3188.4,3124.7,3062.2,3000.9,2940.9,2882.1,2824.5,2768.0,2712.6,2658.4,2605.2,2553.1,2502.0,2452.0,2402.9],"cf":[-22227.2,-12465.6,-11938.5,-15269.1,-12209.6,-11063.8,-8674.2,-7157.5,-6026.4,-4918.0,-3831.7,-2767.1,-1607.1,-584.7,417.3,1399.2,2361.5,3304.5,4228.7,5134.4,6022.0,6891.9,7744.3,8579.7,9815.1,10617.4,11403.6,12174.2,12929.3,13669.3,14394.6,15105.3,15801.8,16484.4,17153.3,17808.8]},"it":{"new":[21.4,21.4,21.4,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7,42.7],"act":[21.4,42.3,62.8,104.2,144.8,184.6,223.6,261.9,299.3,336.1,372.0,407.3,441.8,475.7,508.9,541.4,573.3,604.5,635.1,665.1,694.5,723.3,751.6,779.2,806.4,832.9,859.0,884.5,909.5,934.0,958.0,981.6,1004.6,1027.2,1049.4,1071.1],"vol":[1671.7,2305.7,2927.0,5207.5,6438.2,7644.2,8826.1,9984.4,11119.5,12231.9,13322.1,14390.5,15437.5,16463.5,17469.0,18454.5,19420.2,20366.6,21294.0,22203.0,23093.7,23966.6,24822.1,25660.5,26482.1,27287.2,28076.3,28849.6,29607.4,30350.0,31077.8,31791.1,32490.0,33175.0,33846.3,34504.2],"con":[499.3,688.7,874.3,1555.5,1923.1,2283.3,2636.4,2982.3,3779.5,4157.6,4528.2,4891.3,5247.2,5595.9,5937.7,6272.6,6600.9,7764.3,8117.9,8464.4,8803.9,9136.7,9462.8,9782.5,10095.7,10402.6,10703.4,10998.2,11287.1,11570.2,11847.7,12119.6,12386.1,12647.2,12903.1,13153.9],"hr":[2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6,2599.6],"mkt":[3800.0,3800.0,3800.0,3800.0,3800.0,3800.0,2533.3,2533.3,2533.3,2533.3,2533.3,2533.3,2416.7,2416.7,2416.7,2416.7,2416.7,2416.7,2416.7,2416.7,2416.7,2416.7,2416.7,2416.7,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0],"open":[739.8,739.8,739.8,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5,1479.5],"oneoff":[7333.3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"risk":[537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7,537.7],"other":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"dwc":[2450.1,929.1,910.6,3342.4,1803.6,1767.6,1732.2,1697.6,1663.6,1630.4,1597.7,1565.8,1534.5,1503.8,1473.7,1444.2,1415.4,1387.0,1359.3,1332.1,1305.5,1279.4,1253.8,1228.7,1204.1,1180.0,1156.4,1133.3,1110.6,1088.4,1066.7,1045.3,1024.4,1003.9,983.9,964.2],"cf":[-16961.1,-7917.5,-7713.3,-10203.8,-8297.4,-7901.1,-6246.0,-5865.4,-5034.3,-4622.9,-4219.7,-3824.7,-3320.8,-2941.4,-2569.5,-2205.1,-1848.0,-656.3,-274.9,98.7,465.0,823.9,1175.6,1520.3,2274.7,2605.7,2930.2,3248.1,3559.6,3865.0,4164.2,4457.4,4744.8,5026.4,5302.4,5572.9]},"sg":{"new":[4.4,4.4,4.4,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8,8.8],"act":[4.4,8.7,12.9,21.5,29.8,38.1,46.1,54.0,61.7,69.3,76.7,83.9,91.1,98.0,104.9,111.6,118.1,124.6,130.9,137.1,143.1,149.1,154.9,160.6,166.2,171.7,177.0,182.3,187.4,192.5,197.4,202.3,207.0,211.7,216.3,220.7],"vol":[475.2,733.9,987.5,1711.1,2213.4,2705.5,3187.9,3660.6,4123.8,4577.8,5022.7,5458.7,5885.9,6304.7,6715.0,7117.2,7511.3,7897.5,8276.0,8646.9,9010.4,9366.7,9715.8,10057.9,10393.2,10721.8,11043.8,11359.4,11668.6,11971.7,12268.7,12559.8,12845.1,13124.6,13398.6,13667.0],"con":[191.3,295.4,397.4,688.7,890.8,1088.9,1283.1,1473.3,1659.8,1842.5,2021.5,2197.0,2369.0,2537.5,2702.7,2864.5,3023.2,3178.6,3330.9,3480.2,3626.5,3769.9,3910.4,4048.1,4183.1,4315.3,4444.9,4572.0,4696.4,4818.4,4938.0,5055.1,5169.9,5282.4,5392.7,5500.7],"hr":[416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7,416.7],"mkt":[2400.0,2400.0,2400.0,2400.0,2400.0,2400.0,1600.0,1600.0,1600.0,1600.0,1600.0,1600.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0,2000.0,1583.3,1583.3,1583.3,1583.3,1583.3,1583.3,1583.3,1583.3,1583.3,1583.3,1583.3,1583.3],"open":[152.5,152.5,152.5,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9,304.9],"oneoff":[18069.3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"risk":[315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1,315.1],"other":[333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3,333.3],"dwc":[326.3,177.7,174.1,496.9,344.9,338.0,331.2,324.6,318.1,311.7,305.5,299.4,293.4,287.5,281.8,276.1,270.6,265.2,259.9,254.7,249.6,244.6,239.7,234.9,230.2,225.6,221.1,216.7,212.4,208.1,203.9,199.9,195.9,192.0,188.1,184.4],"cf":[-21822.0,-3499.9,-3394.3,-3578.3,-3224.1,-3019.1,-2018.2,-1821.3,-1628.4,-1439.3,-1254.0,-1072.4,-1294.5,-1120.1,-949.2,-781.7,-617.5,-456.7,-299.0,-144.5,6.9,155.2,300.7,443.2,999.5,1136.3,1270.4,1401.9,1530.7,1656.9,1780.6,1901.8,2020.6,2137.1,2251.2,2363.0]},"port":[-61010,-84893,-107939,-136990,-160722,-182706,-199644,-214488,-227177,-238157,-247463,-255127,-261349,-265996,-269097,-270684,-270788,-268597,-264942,-259853,-253359,-245488,-236268,-225725,-212636,-198276,-182672,-165848,-147828,-128637,-108298,-86833,-64266,-40618,-15911,9834],"summary":{"payback":[31,44,47,36],"roi":[2.82526608786033,1.1827328495776,0.914111733549566,1.85130300187163],"peak":270788.404279045,"capital":285000,"reserve":215000,"c12":-255126.988355358,"c36":9833.64755299093,"npv10":1664793.2910397},"source":"9MM_Project_Outline_and_Tracker_v9.xlsm (exported 01 Dec 2026 16:10)"};
+const MK=[{k:'es',n:'Spain',c:'var(--es)',w:15000},{k:'it',n:'Italy',c:'var(--it)',w:12000},{k:'sg',n:'Singapore',c:'var(--sg)',w:8000}];
+const N=36, GATES=[6,12,18,24,30], RUN=60000;
+const $=id=>document.getElementById(id);
+const mon=n=>new Date(2027,5+n,1).toLocaleDateString('en-GB',{month:'short',year:'numeric'});
+const eur=v=>(v<0?'−':'')+'€'+Math.round(Math.abs(v)/1000)+'k';
+const int=v=>Math.round(v).toLocaleString('en-GB');
+const S={m:12,f:{es:1,it:1,sg:1},shift:true,exit:true,resp:0,act:null};
+function status(r,t){if(t<5)return['Launch','b-pre'];if(r>=1.05)return['Ahead','b-ok'];if(r>=.6)return['On track','b-ok'];if(r>=.4)return['Below floor','b-warn'];return['Exit line','b-bad']}
+function sim(){
+  const R={},mult={es:1,it:1,sg:1},st={},ex={};
+  for(const {k} of MK){R[k]={act:[],pa:[],vol:[],mkt:[],cf:[],cum:[],r:[]};st[k]={a:0,p:0,c:0}}
+  let lowSet={},hiSet={};
+  for(let t=0;t<N;t++){
+    // marketing multipliers from the last gate review
+    let freed=0,hiPlan=0;
+    for(const {k} of MK){const P=D[k];mult[k]=1;if(S.shift&&lowSet[k]){mult[k]=lowSet[k]==='bad'?0.25:0.5;freed+=P.mkt[t]*(1-mult[k])}if(S.shift&&hiSet[k])hiPlan+=P.mkt[t]}
+    if(hiPlan>0)for(const {k} of MK)if(S.shift&&hiSet[k])mult[k]=1+freed/hiPlan;
+    let port=0;
+    for(const m of MK){const k=m.k,P=D[k],x=R[k],s=st[k];
+      let cf,vol=0,a=0;
+      if(ex[k]&&t>=12){cf=(t===12?-m.w:0)-(k==='sg'?0:P.hr[t]);s.a=0;x.mkt.push(0)}
+      else{
+        const g=S.f[k]*Math.pow(mult[k],S.resp);
+        s.a=s.a*0.98+P.new[t]*g; s.p=s.p*0.98+P.new[t];
+        const r=s.p>0?s.a/s.p:0; a=P.act[t]*r; vol=P.vol[t]*r;
+        const mk=P.mkt[t]*mult[k]; x.mkt.push(mk);
+        cf=P.con[t]*r-P.hr[t]-mk-P.open[t]*g-P.oneoff[t]-P.risk[t]-P.other[t]-P.dwc[t]*r;
+      }
+      x.act.push(a);x.pa.push(P.act[t]);x.vol.push(vol);x.r.push(P.act[t]?a/P.act[t]:0);s.c+=cf;x.cf.push(cf);x.cum.push(s.c);port+=cf;
+    }
+    const mnum=t+1;
+    if(GATES.includes(mnum)){lowSet={};hiSet={};
+      for(const {k} of MK){const r=R[k].r[t];if(ex[k])continue;if(r<.4)lowSet[k]='bad';else if(r<.6)lowSet[k]='warn';else if(r>=1.05)hiSet[k]=1;
+        if(mnum===12&&S.exit&&r<.4)ex[k]=1}}
+  }
+  const cum=[];let c=0;for(let t=0;t<N;t++){c+=MK.reduce((a,{k})=>a+R[k].cf[t],0);cum.push(c)}
+  // production
+  const d=[...Array(N)].map((_,t)=>MK.reduce((a,{k})=>a+R[k].vol[t],0));
+  let s=0;const runs=[],stock=[];
+  for(let t=0;t<N;t++){const need=d[t]+(d[t+1]??d[t]);let n=0;while(s<need&&d[t]>0){s+=RUN;n++}
+    if(n)runs.push({m:t+1,n,order:t-2,cover:s/Math.max(d[t],1)});stock.push(s);s=Math.max(0,s-d[t])}
+  return {R,cum,ex,d,runs,lowSet,hiSet};
+}
+function svgOf(id){const f=$(id);return [f.querySelector('svg'),f.clientWidth,f.clientHeight]}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let Z=null;
+function metro(){const [s,W,H]=svgOf('metro');const nar=W<600;const L=nar?16:30,Rr=W-(nar?16:30);
+  const x=m=>L+(m+6)/42*(Rr-L);const y1=nar?60:72,dy=nar?26:36,bx=x(12)+10;
+  const yA=X=>X<=bx?y1:X>=bx+dy?y1+dy:y1+(X-bx);
+  const st=[{m:-3,l:'Gate A',s:'Apr 2027',b:1},{m:1,l:'Launch',s:'Jul 2027',b:1},{m:6,l:'Review',s:'Dec 2027'},{m:7,l:'Halal',s:'≈ Jan 2028'},{m:12,l:'Gate B',s:'Jun 2028',b:1},{m:13,l:'7-Eleven',s:'Jul 2028',b:1,a:'start'},{m:16,l:'Cash low',s:'Oct 2028'},{m:24,l:'Year 2',s:'Jun 2029'},{m:36,l:'Payback',s:'Jun 2030',b:1}].filter(o=>!nar||o.b);
+  let h=`<path d="M${x(-6)} ${y1}H${bx}l${dy} ${dy}H${x(36)}" fill="none" stroke="var(--track)" stroke-width="${nar?8:10}" stroke-linecap="round"/>`;
+  h+=`<text x="${x(-6)}" y="${y1-22}" class="sub">Phase 0</text>`;
+  st.forEach((o,i)=>{const X=x(o.m),Y=yA(X),up=nar?i%2===0:i%2===0;const ty=nar?(up?Y-18:Y+30):(up?Y-34:Y+30);
+    h+=`<g class="st" tabindex="0" role="button" data-m="${Math.max(1,o.m)}" aria-label="${esc(o.l)}, ${esc(o.s)}"><circle cx="${X}" cy="${Y}" r="${o.b?11:8}" fill="var(--bg)" stroke="var(--track)" stroke-width="4"/><text x="${o.a?X+14:X}" y="${o.a?Y+30:ty}" text-anchor="${o.a||'middle'}">${esc(o.l)}</text>${nar?'':`<text x="${o.a?X+14:X}" y="${(o.a?Y+30:ty)+16}" text-anchor="${o.a||'middle'}" class="sub">${esc(o.s)}</text>`}</g>`});
+  const TX=x(S.m),TY=yA(TX);h+=`<g aria-hidden="true"><rect x="${TX-24}" y="${TY-12}" width="48" height="24" rx="12" fill="var(--es)"/><text x="${TX}" y="${TY+5}" text-anchor="middle" style="fill:#fff;font-weight:800">M${S.m}</text></g>`;
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=h;
+  s.querySelectorAll('.st').forEach(g=>{const go=()=>{S.m=+g.dataset.m;$('m').value=S.m;draw();$('dash').scrollIntoView()};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+}
+function accChart(){const [s,W,H]=svgOf('acc');const nar=W<520,L=nar?8:44,R=nar?8:56,rows=3,gap=14,rh=(H-20-gap*2)/rows;
+  const x=t=>L+(t)/(N-1)*(W-L-R);let h='';
+  MK.forEach((m,i)=>{const P=Z.R[m.k],top=i*(rh+gap),max=Math.max(...P.pa,...P.act)*1.05||1,y=v=>top+rh-v/max*rh;
+    const band=P.pa.map((v,t)=>`${x(t)},${y(v)}`).join(' ')+' '+P.pa.map((v,t)=>`${x(t)},${y(v*.6)}`).reverse().join(' ');
+    h+=`<polygon points="${band}" fill="${m.c}" opacity=".12"/>`;
+    h+=`<line x1="${L}" x2="${W-R}" y1="${top+rh}" y2="${top+rh}" stroke="var(--line)"/>`;
+    h+=`<polyline points="${P.pa.map((v,t)=>x(t)+','+y(v)).join(' ')}" fill="none" stroke="${m.c}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+    h+=`<polyline points="${P.act.map((v,t)=>x(t)+','+y(v)).join(' ')}" fill="none" stroke="${m.c}" stroke-width="3"/>`;
+    const g12=y(P.pa[11]*.4);h+=`<line x1="${x(11)-6}" x2="${x(11)+6}" y1="${g12}" y2="${g12}" stroke="var(--bad)" stroke-width="3"/>`;
+    h+=`<text x="${L+4}" y="${top+14}" class="axl">${m.n}</text>`;
+    if(!nar)h+=`<text x="${W-R+6}" y="${y(P.act[N-1])+4}" class="ax">${int(P.act[N-1])}</text>`;});
+  for(const g of [12,13])h+=`<line x1="${x(g-1)}" x2="${x(g-1)}" y1="0" y2="${H-20}" stroke="var(--line)"/>`;
+  h+=`<line x1="${x(S.m-1)}" x2="${x(S.m-1)}" y1="0" y2="${H-20}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  [1,12,24,36].forEach(t=>h+=`<text x="${x(t-1)}" y="${H-4}" text-anchor="middle" class="ax">M${t}</text>`);
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=h}
+function cashChart(){const [s,W,H]=svgOf('cash');const nar=W<520,L=nar?40:56,R=10,T=10,B=24;
+  const all=[...Z.cum,...D.port,-500000,50000];const lo=Math.min(...all),hi=Math.max(...all);
+  const x=t=>L+t/(N-1)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);let h='';
+  for(let v=-500000;v<=hi;v+=100000)h+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" class="ax">${v===0?'0':eur(v)}</text>`;
+  h+=`<line x1="${L}" x2="${W-R}" y1="${y(-500000)}" y2="${y(-500000)}" stroke="var(--bad)" stroke-width="2.5"/>`;
+  h+=`<polyline points="${D.port.map((v,t)=>x(t)+','+y(v)).join(' ')}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 4"/>`;
+  h+=`<polyline points="${Z.cum.map((v,t)=>x(t)+','+y(v)).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+  const t=S.m-1;h+=`<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H-B}" stroke="var(--ink)"/><circle cx="${x(t)}" cy="${y(Z.cum[t])}" r="5" fill="var(--es)"/>`;
+  const lx=x(t)>W*.6?x(t)-8:x(t)+8;h+=`<text x="${lx}" y="${y(Z.cum[t])-10}" text-anchor="${x(t)>W*.6?'end':'start'}" class="axl">${eur(Z.cum[t])}</text>`;
+  [1,12,24,36].forEach(m=>h+=`<text x="${x(m-1)}" y="${H-6}" text-anchor="middle" class="ax">M${m}</text>`);
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=h}
+function prodChart(){const [s,W,H]=svgOf('prod');const nar=W<520,L=nar?34:50,R=8,T=26,B=24,max=Math.max(...Z.d,1)*1.1;
+  const bw=(W-L-R)/N,y=v=>T+(1-v/max)*(H-T-B);let h='';
+  for(let v=0;v<=max;v+=25000)h+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" class="ax">${v/1000}k</text>`;
+  for(let t=0;t<N;t++){let b=0;for(const m of MK){const v=Z.R[m.k].vol[t];h+=`<rect x="${L+t*bw+1}" y="${y(b+v)}" width="${Math.max(bw-2,1)}" height="${y(b)-y(b+v)}" fill="${m.c}"/>`;b+=v}}
+  for(const r of Z.runs){const cx=L+(r.m-1)*bw+bw/2;h+=`<path d="M${cx-6} ${T-16}h12l-6 10z" fill="var(--warn)"/>`;if(r.n>1&&!nar)h+=`<text x="${cx}" y="${T-18}" text-anchor="middle" class="ax">×${r.n}</text>`}
+  h+=`<line x1="${L+(S.m-.5)*bw}" x2="${L+(S.m-.5)*bw}" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  [1,12,24,36].forEach(m=>h+=`<text x="${L+(m-.5)*bw}" y="${H-6}" text-anchor="middle" class="ax">M${m}</text>`);
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=h}
+function action(k,r,t,ex){if(ex)return'Exited at Gate B: wind down stock and notice; no new spend.';
+  if(t<5)return t<3?'Half-rate opening months: run the launch plan and the year-1 budget.':'Full account rate: check sell-out reports against plan before the month-6 review.';
+  if(r>=1.05)return'Ahead of plan: release next quarter’s budget in full; first in line for any reallocated spend.';
+  if(r>=.6)return'Within the gate band: release next quarter’s budget as planned.';
+  if(r>=.4)return'Below the 60% floor: hold sampling and events; exclusivity at risk at Gate B.';
+  return t<12?'Below the 40% exit line: stop new spend; prepare the Gate B exit case.':'Below the 40% line: management review of the market.'}
+function render(){Z=sim();const t=S.m-1,q0=Math.floor(t/3)*3;
+  $('mv').textContent=`M${S.m} · ${mon(S.m)}`;$('ev').textContent=Math.round(S.f.es*100)+'%';$('iv').textContent=Math.round(S.f.it*100)+'%';$('sv').textContent=Math.round(S.f.sg*100)+'%';$('rv').textContent=S.resp.toFixed(1);
+  $('cards').innerHTML=MK.map(m=>{const P=Z.R[m.k],r=P.r[t],ex=Z.ex[m.k]&&t>=12,[lab,cls]=ex?['Exited','b-bad']:status(r,t);
+    const qs=P.mkt.slice(q0,q0+3).reduce((a,b)=>a+b,0),qp=D[m.k].mkt.slice(q0,q0+3).reduce((a,b)=>a+b,0);
+    return `<div class="card" style="--c:${m.c}"><h3>${m.n}<span class="badge ${cls}">${lab}</span></h3><div class="kv"><span>Active accounts (plan)</span><b>${int(P.act[t])} (${int(P.pa[t])})</b><span>Share of plan</span><b>${Math.round(r*100)}%</b><span>Marketing this quarter (plan)</span><b>${eur(qs)} (${eur(qp)})</b><span>Market cash to date</span><b>${eur(P.cum[t])}</b></div><p class="act">${action(m.k,r,t,ex)}</p></div>`}).join('');
+  const nxt=Z.runs.find(r=>r.order>=t)||null;const g=[6,12,13,18,24,30,36].find(x=>x>=S.m),g2=[6,12,13,18,24,30,36].find(x=>x>S.m);
+  const pts=MK.map(m=>`${m.n} ${Math.round(Z.R[m.k].r[t]*100)}%`).join(', ');
+  $('intro').innerHTML=`It is month ${S.m} (${mon(S.m)})${g===S.m?' – a gate month':''}. Accounts against plan: ${pts}. Portfolio cash <b>${eur(Z.cum[t])}</b> against ${eur(D.port[t])} planned.${g2?` Next gate: month ${g2}.`:''} ${nxt?`Next production order: ${mon(nxt.order+1)} for ${nxt.n>1?nxt.n+' runs':'one run'} arriving ${mon(nxt.m)}.`:''}`;
+  const early=Z.runs.filter(r=>r.cover>4);
+  $('plead').textContent=`${Z.runs.reduce((a,r)=>a+r.n,0)} runs of 60,000 cans over 36 months for ${int(Z.d.reduce((a,b)=>a+b,0))} cans of demand. ${early.length?`${early.length} run${early.length>1?'s':''} would cover more than four months (the first is month ${early[0].m}): ask the co-packer for a smaller first run or share it with France.`:'Every run stays under four months of cover.'}`;
+  $('runs').innerHTML='<thead><tr><th>Order</th><th>Arrives</th><th class="n">Runs</th><th class="n">Cover (months)</th></tr></thead><tbody>'+Z.runs.filter(r=>r.m>=Math.max(1,S.m-2)).slice(0,8).map(r=>`<tr${r===nxt?' class="now"':''}><td>${mon(r.order+1)}</td><td>${mon(r.m)}</td><td class="n">${r.n}</td><td class="n">${r.cover.toFixed(1)}${r.cover>4?' ⚑':''}</td></tr>`).join('')+'</tbody>';
+  const GT=[[-3,'Gate A','Contracts signed, recipes lab-verified, halal and trademarks filed','Order production run 1'],[6,'Quarter review','Accounts vs plan; Singapore importer review','Reallocate the next quarter’s marketing'],[12,'Gate B','≥ 60% of planned accounts continue; < 40% exit','Continue or exit per market; year-2 budgets'],[13,'7-Eleven gate','Listing signed?','Scale Singapore, or keep it self-funding'],[18,'Half-year review','Accounts vs plan','Reallocate marketing'],[24,'Year-2 review','Targets met?','Renew or extend exclusivity'],[30,'Half-year review','Accounts vs plan','Reallocate marketing'],[36,'Payback','Cumulative cash ≥ 0','Contract renewal (3 + 2 years)']];
+  $('gtab').innerHTML='<thead><tr><th>Month</th><th>Date</th><th>Gate</th><th>Test</th><th>Simulated status</th><th>Action</th></tr></thead><tbody>'+GT.map(([m,n,te,ac])=>{let sts='Before launch';
+    if(m>0){const tt=m-1;if(m===36)sts=Z.cum[35]>=0?`Paid back (${eur(Z.cum[35])})`:`Not yet (${eur(Z.cum[35])})`;else if(m===13)sts=`Singapore at ${Math.round(Z.R.sg.r[12]*100)}% of plan`;else sts=MK.map(k=>`${k.n} ${Z.ex[k.k]&&tt>=12?'exited':status(Z.R[k.k].r[tt],tt)[0].toLowerCase()}`).join(', ');if(m>S.m)sts+=' (projected)'}
+    return `<tr${m===g?' class="now"':''}><td class="n">${m<0?'M−3':'M'+m}</td><td>${m<0?'Apr 2027':mon(m)}</td><td>${n}</td><td>${te}</td><td>${sts}</td><td>${ac}</td></tr>`}).join('')+'</tbody>';
+  draw();}
+function draw(){if(!Z)return;metro();accChart();cashChart();prodChart()}
+const ro=new ResizeObserver(()=>draw());['metro','acc','cash','prod'].forEach(i=>ro.observe($(i)));
+const bind=(id,fn)=>$(id).addEventListener('input',()=>{fn();render()});
+bind('m',()=>S.m=+$('m').value);bind('fe',()=>S.f.es=$('fe').value/100);bind('fi',()=>S.f.it=$('fi').value/100);bind('fs',()=>S.f.sg=$('fs').value/100);
+bind('resp',()=>S.resp=+$('resp').value);$('shift').addEventListener('change',()=>{S.shift=$('shift').checked;render()});$('exit').addEventListener('change',()=>{S.exit=$('exit').checked;render()});
+$('apply').addEventListener('click',()=>{const rows=$('paste').value.trim().split(/\n/).map(l=>l.split(/[,;\t]/).map(s=>s.trim())).filter(a=>/^\d+$/.test(a[0]));
+  if(!rows.length){$('pmsg').textContent='No data rows found.';return}const last=rows[rows.length-1],m=Math.min(36,Math.max(1,+last[0]));
+  MK.forEach((k,i)=>{const v=parseFloat(last[i+1]);if(v>=0&&D[k.k].act[m-1]>0){const f=Math.min(1.5,Math.max(.3,v/D[k.k].act[m-1]));S.f[k.k]=f;$(['fe','fi','fs'][i]).value=Math.round(f*20)*5}});
+  S.m=m;$('m').value=m;$('pmsg').textContent=`Applied month ${m}: ratios set from the latest row.`;render()});
+$('reset').addEventListener('click',()=>{S.f={es:1,it:1,sg:1};S.m=12;S.resp=0;['fe','fi','fs'].forEach(i=>$(i).value=100);$('m').value=12;$('resp').value=0;$('pmsg').textContent='Back to the plan.';render()});
+render();
+
+const LIB='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+function libXLSX(){return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=LIB;s.onload=ok;s.onerror=()=>no(new Error('library did not load'));document.head.appendChild(s)})}
+const KEYS={'New accounts':'new','Active accounts':'act','Volume Q (cans)':'vol','Contribution (€)':'con','HR (€)':'hr','Marketing (€)':'mkt','Account opening N×a (€)':'open','One-offs (€)':'oneoff','Risk charge (€)':'risk','Other recurring (€)':'other','Δ Working capital (€)':'dwc','Net cash flow (€)':'cf'};
+function fromWorkbook(wb,name){const ws=wb.Sheets['Step 12 - Engine'];if(!ws)throw new Error('no Step 12 - Engine tab');
+  const cell=(r,c)=>{const v=ws[XLSX.utils.encode_cell({r:r-1,c:c-1})];return v?v.v:null};const out={};
+  for(const [k,c0] of [['es',1],['it',28],['sg',55]]){const o={};for(let c=c0;c<c0+26;c++){const key=KEYS[cell(3,c)];if(key)o[key]=[...Array(N)].map((_,t)=>+cell(5+t,c)||0)}
+    const miss=Object.values(KEYS).filter(x=>!o[x]);if(miss.length)throw new Error(k+': missing '+miss.join(', '));out[k]=o}
+  let pc=0;for(let c=1;c<120;c++)if(cell(3,c)==='Cumulative (€)'){pc=c;break}out.port=[...Array(N)].map((_,t)=>+cell(5+t,pc)||0);
+  const s=wb.Sheets['Step 12 - Summary'],g=a=>s&&s[a]?s[a].v:null;out.summary={payback:['C','D','E','F'].map(c=>g(c+'35')),roi:['C','D','E','F'].map(c=>g(c+'39')),peak:g('F31')};
+  out.source=name+' (loaded '+new Date().toLocaleString('en-GB')+')';return out}
+function hero(){const s=D.summary;if(!s)return;$('hPeak').textContent=eur(s.peak);$('hPb').textContent='Month '+s.payback[3];$('hRoi').textContent=Math.round(s.roi[3]*100)+'%';$('dsrc').textContent=D.source||$('dsrc').textContent}
+$('wbf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const m=$('wbm');m.textContent='Reading…';
+  try{await libXLSX();const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});D=fromWorkbook(wb,f.name);hero();render();m.textContent='Updated from '+f.name+'.'}catch(err){m.textContent='Could not read the workbook: '+err.message}});
+fetch('data/dashboard.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.es){D=j;hero();render()}}).catch(()=>{});
+}
+</script>
+</body></html>
