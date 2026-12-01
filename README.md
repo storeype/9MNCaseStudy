@@ -7,7 +7,6 @@ Website for the KEDGE BC1 9MM case (Group 3): Spain, Italy and Singapore launch 
 - `data/` – `dashboard.json` and `lineage.json`, exported from the master workbook; `lineage_nodes.json` holds the chart structure
 - `tools/export_from_workbook.py` – rebuilds the data files from the v9 workbook (`pip install openpyxl`)
 - `model/` – optional home for the workbook; pushing it there refreshes the data automatically (see model/README.md)
-- `downloads/` – report, deck and workbook for download
 
 Live update: both pages read `data/*.json` on load, and each has an **Update from the v9 workbook** button that reads a local copy of the workbook in the browser.
 
