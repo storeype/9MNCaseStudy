@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9MM KPIs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a monthly operating dashboard for the export manager, graphics-desk restraint
+   IDEA a metro line: the 36-month plan is one line, each gate a station, the current month a train
+   PICTURE the gate line on top, then accounts vs plan and cash vs the €500k envelope, then production runs
+   COLOUR white ground, black ink; Spain red, Italy blue, Singapore black; status green / amber / red with words
+   TYPE Figtree 800 for titles and figures, Figtree for text
+   LAYOUT finding + figures + gate line, dashboard band, gate calendar; KPIs, Production Runs and Decision Chart on their own pages */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111111,#eef0f3);--muted:light-dark(#5a6270,#a3abb8);--panel:light-dark(#f2f3f5,#171b22);--line:light-dark(#d9dce1,#2c323c);--es:#e6261f;--it:light-dark(#0a5cff,#5b93ff);--sg:light-dark(#111111,#d7dbe2);--ok:#00a05a;--warn:#ffb400;--bad:#e6261f;--track:light-dark(#111,#eef0f3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;text-wrap:balance;margin:0 0 12px}
+h1{font-size:clamp(32px,4.6vw,50px);letter-spacing:-.015em}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:19px}
+p{max-width:70ch}a{color:var(--it)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:4px solid var(--track);padding:8px max(5vw,16px)}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:18px;color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:0 18px}nav a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+.lead{font-size:19px;color:var(--muted);margin:0 0 20px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin:18px 0 6px}
+.f1{border-top:4px solid var(--track);padding:10px 2px}.f1 b{display:block;font-size:clamp(26px,3vw,36px);font-weight:800;white-space:nowrap}.f1 span{font-size:14px;color:var(--muted)}
+.fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#metro{height:190px;margin-top:10px}
+.metro text{font:600 13px Figtree,Arial,sans-serif;fill:var(--ink)}.metro .sub{font-weight:400;fill:var(--muted)}
+.metro .st{cursor:pointer}.metro .st:focus-visible circle{stroke:var(--it);stroke-width:5}
+.panel{background:var(--panel)}
+.hello{font-size:clamp(34px,5vw,56px);margin:0 0 6px}.intro{font-size:clamp(18px,2vw,22px);max-width:none;margin:0 0 16px}
+.ctrls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.ctrls label{background:var(--bg);padding:10px 12px;font-size:14px;font-weight:600;display:block}
+.ctrls output{float:right;font-weight:800;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin-top:8px;accent-color:var(--ink);height:28px}
+.opts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;margin:0 0 16px}.opts label{display:flex;gap:8px;align-items:center;min-height:44px}
+.opts input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:var(--bg);padding:14px 16px;border-top:6px solid var(--c)}
+.card h3{margin:0 0 4px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.badge{font-size:13px;font-weight:800;padding:3px 8px;color:#111;white-space:nowrap}
+.b-ok{background:var(--ok);color:#fff}.b-warn{background:var(--warn)}.b-bad{background:var(--bad);color:#fff}.b-pre{background:var(--line);color:var(--ink)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:15px;margin:8px 0}.kv b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.act{font-size:15px;margin:8px 0 0;border-left:4px solid var(--c);padding-left:10px}
+.charts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.box{background:var(--bg);padding:14px 16px}.box h3{margin-bottom:2px}.box p{font-size:14px;color:var(--muted);margin:0 0 6px}
+#acc{height:330px}#cash{height:330px}#prod{height:300px}
+.ax{font:12.5px Figtree,Arial,sans-serif;fill:var(--muted)}.axl{font:600 13px Figtree,Arial,sans-serif;fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:6px 0 0}.legend i{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:6px;background:var(--c)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.now td{background:var(--panel);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.cols3 p{font-size:15px}
+details{background:var(--bg);padding:10px 14px;margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:32px}
+textarea{width:100%;min-height:120px;font:15px ui-monospace,Consolas,monospace;padding:8px;background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+button{font:600 16px Figtree,Arial,sans-serif;min-height:44px;padding:0 16px;background:var(--ink);color:var(--bg);border:0;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--it);outline-offset:2px}
+.note{font-size:14px;color:var(--muted)}.sample{font-size:13px;color:var(--muted);margin:8px 0 0}
+footer{border-top:4px solid var(--track);font-size:14px;color:var(--muted)}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:900px){.ctrls{grid-template-columns:repeat(2,minmax(0,1fr))}.charts,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.cards,.cols3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}#metro{height:150px}}
+
+:root{--text-primary:var(--ink);--text-secondary:var(--muted);--text-muted:var(--muted);--text-danger:#e6261f;--text-accent:var(--bg);--bg-accent:var(--ink);--border-accent:var(--ink);--border-strong:var(--ink);--bg-neutral:var(--panel);--radius:0px}
+.lc button{background:var(--bg);color:var(--ink);border:2px solid var(--ink);min-height:40px;font-size:14px!important}
+.lc button.on{background:var(--ink)!important;color:var(--bg)!important}
+#cv text{font-family:Figtree,Arial,sans-serif}
+/* KPIs page: heat map of the marketing KPIs (kpis.js) */
+.lc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.lc button{background:var(--bg);color:var(--ink);border:2px solid var(--ink);min-height:40px;font-size:14px}
+.lc button.on{background:var(--ink);color:var(--bg)}
+.hrow{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:flex-start}
+#fs{background:var(--ink);color:var(--bg);min-height:40px;font-size:14px;padding:0 14px}
+#fs::before{content:"⛶ ";font-weight:400}
+.lg{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:13px;color:var(--muted)}
+.sw{width:12px;height:12px;display:inline-block}
+.hatch{background:repeating-linear-gradient(135deg,#3a404b 0 5px,#4a515e 5px 10px)}
+.assume{background:var(--panel);border-left:6px solid var(--warn);padding:12px 16px;margin:0 0 16px;font-size:15px;max-width:none}
+.lcl{font-size:13px;font-weight:800;color:var(--muted);margin-right:4px;text-transform:uppercase;letter-spacing:.05em}
+#det{font-size:14px;color:var(--muted);background:var(--panel);padding:8px 12px;margin:8px 0 0;min-height:40px}
+#det b{color:var(--ink)}
+#tm{position:relative;height:clamp(380px,52vw,560px);background:var(--bg);margin:8px 0 0}
+.tile{position:absolute;box-sizing:border-box;border:2px solid var(--bg);padding:6px 8px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:1px;color:#fff;overflow:hidden;font:inherit;min-height:0;cursor:pointer;background:#3a404b;transition:left .25s,top .25s,width .25s,height .25s}
+.tile.nd{background:repeating-linear-gradient(135deg,#3a404b 0 6px,#4a515e 6px 12px)}
+.tile b{font-weight:800;line-height:1.15}.tile .tv{font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.tile .tu{font-size:13px;opacity:.85;line-height:1.25}.tile .th{font-size:13px;font-weight:600;opacity:.95;line-height:1.3}
+.tile:hover,.tile:focus-visible{outline:3px solid #fff;outline-offset:-3px;z-index:2}
+.tile.sel{box-shadow:inset 0 0 0 4px #fff}
+.mslide{display:block;background:var(--panel);padding:10px 14px;margin:8px 0 0;font-weight:600;font-size:15px}
+.mslide output{float:right;font-weight:800}
+.ticks{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin:0 0 4px}
+.simc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:8px;margin:8px 0 0;align-items:end}
+.simc label{background:var(--panel);padding:8px 12px;font-size:13.5px;font-weight:600;display:block}
+.simc output{float:right;font-weight:800;font-variant-numeric:tabular-nums}
+.simc button{min-height:40px;font-size:14px;background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.simh{font-size:13px;color:var(--muted);margin:10px 0 0}
+#heat:fullscreen,#heat:-webkit-full-screen{background:var(--bg);padding:14px 22px;overflow:auto;width:100vw;height:100vh;box-sizing:border-box}
+#heat:fullscreen #tm,#heat:-webkit-full-screen #tm{height:calc(100vh - 500px);min-height:300px}
+#heat.pseudo-fs{position:fixed;inset:0;z-index:50;background:var(--bg);padding:14px 22px;overflow:auto}
+#heat.pseudo-fs #tm{height:calc(100vh - 500px);min-height:300px}
+.mhead{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:flex-start;margin:0 0 4px}
+.kick{font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.ktag{display:inline-block;font-size:14px;font-weight:800;padding:4px 9px;background:var(--ink);color:var(--bg);vertical-align:middle;margin-left:6px;letter-spacing:0}
+.ktag.est{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:2px 7px}
+.kpick{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--muted)}
+.kpick select{font:600 16px Figtree,Arial,sans-serif;min-height:44px;padding:0 10px;background:var(--bg);color:var(--ink);border:2px solid var(--ink);min-width:17em}
+.kmeta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 12px}
+.kmeta>div{background:var(--bg);padding:10px 14px;font-size:15px}.kmeta b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.kv1{display:block;font-size:clamp(24px,3vw,34px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+.kbox{background:var(--bg);padding:14px 16px;margin-top:12px}.kbox h3{margin-bottom:2px}.kbox>p{font-size:14px;color:var(--muted);margin:0 0 6px}
+#kchart{height:320px}
+.kbig{display:grid;gap:4px;padding:18px 0 6px}.kbig span{font-size:17px;color:var(--muted)}.kbig b{font-size:clamp(30px,4vw,46px);font-weight:800;line-height:1.1}
+.kest{font-size:16px;max-width:80ch;margin:8px 0}
+.kbar{position:relative;display:flex;height:46px;margin:18px 0 8px;background:var(--panel)}.kbar span{display:flex;align-items:center;padding-left:10px;color:var(--bg);font-weight:800;overflow:hidden;white-space:nowrap}.kbar i{position:absolute;top:-8px;bottom:-8px;width:4px;background:var(--bad)}
+#detail [hidden]{display:none!important}
+.kref{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:12px 0 0}.kref>div{background:var(--bg);padding:10px 14px;font-size:14.5px}.kref b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.dsrc{font-size:12.5px;color:var(--muted)}
+@media(max-width:700px){.kref{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.kmeta{grid-template-columns:repeat(2,minmax(0,1fr))}.simc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.kmeta,.simc{grid-template-columns:minmax(0,1fr)}.kpick,.kpick select{width:100%}}
+@keyframes kfl{0%,100%{box-shadow:inset 0 0 0 0 transparent}50%{box-shadow:inset 0 0 0 7px var(--fc)}}
+.tile.flash-warn{--fc:var(--warn);animation:kfl 1.2s ease-in-out infinite}
+.tile.flash-bad{--fc:#fff;animation:kfl .8s ease-in-out infinite}
+.card.flash{--fc:var(--bad);animation:kfl .9s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.tile.flash-warn,.tile.flash-bad,.card.flash{animation:none;box-shadow:inset 0 0 0 6px var(--fc)}}
+</style></head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">9MM · Export gates</a>
+<nav><a href="index.html">Dashboard</a><a href="kpis.html" aria-current="page">KPIs</a><a href="production.html">Production Runs</a><a href="lineage.html">Decision Chart</a></nav></div></header>
+<section class="band" id="top"><div class="wrap">
+<h1>Every marketing KPI, sized by its pull on payback</h1>
+<p class="lead">Each square is one of the eight marketing KPIs. Its size is how much the KPI can still move the 36-month payback from the selected month on; its colour is that month against the KPI’s target: green above, red below, deeper the further away, and amber within ±5% of the target (on the line). Move the month and the simulated partner data to see the map change; click a square for its detail.</p>
+<div class="assume" role="note"><b>Biggest assumption: the partner data are simulated.</b> No distributor or importer has reported yet, so the monthly actuals behind the colours are simulated from the plan (financial model engine, <span id="aSrc">workbook v9</span>): accounts, sell-through, contribution per can and churn swing month to month around the plan (seeded, so everyone sees the same numbers; the size of the swings is our assumption). <b>Low</b> and <b>high</b> use the workbook’s account-model band: year-3 volume ≈ 36% and ≈ 210% of base (Financial model - Scenarios §1). For scale, real partner data could look like Miwi through Varma in Spain, ≈ 1,000 points of sale in about 12 months (Assumptions A175–A176, source S183), or a distributor’s capacity of ≈ 1 new account per sales rep a month (A177). Replace the simulation with Varma, OnestiGroup / Logista and importer reports as they arrive (marketing plan, KPIs and stop / go gates).</div>
+<div id="heat">
+<div class="hrow">
+<div>
+<div class="lc" id="srcB"><span class="lcl">Partner data</span><button data-v="sim" class="on">Simulated – base</button><button data-v="low">Simulated – low case</button><button data-v="high">Simulated – high case</button><button data-v="plan">Plan only</button></div>
+<div class="lc" id="mkB"><button data-v="all" class="on">All markets</button><button data-v="es">Spain</button><button data-v="it">Italy</button><button data-v="sg">Singapore</button></div>
+<div class="lc" id="szB"><button data-v="now" class="on">Size: still in play this month</button><button data-v="inf">Size: whole plan (workbook)</button><button data-v="eq">Equal size</button></div>
+</div>
+<button type="button" id="fs">Full screen</button>
+</div>
+<div><span class="lg"><span class="sw" style="background:hsl(145 52% 22%)"></span>Well above target</span><span class="lg"><span class="sw" style="background:hsl(145 52% 37%)"></span>Above target</span><span class="lg"><span class="sw" style="background:hsl(40 70% 34%)"></span>On the line (within ±5%)</span><span class="lg"><span class="sw" style="background:hsl(2 68% 43%)"></span>Below target</span><span class="lg"><span class="sw" style="background:hsl(2 68% 28%)"></span>Far below (≥ 30%)</span></div>
+<div id="det">Hover or click a square for its value, target and size.</div>
+<div id="tm" role="group" aria-label="Heat map of the marketing KPIs"></div>
+<label class="mslide" for="mm">Month <output id="mo">M12</output><input type="range" id="mm" min="1" max="36" step="1" value="12"></label>
+<div class="ticks"><span id="t1">M1 · Jul 2027 launch</span><span>M12 · Gate B</span><span>M24</span><span>M36 · payback</span></div>
+<p class="simh">Fine-tune the simulated partner data (100% = as simulated; churn sets the average around which it swings):</p>
+<div class="simc">
+<label for="sA">Accounts vs plan <output id="oA">100%</output><input type="range" id="sA" min="30" max="150" step="5" value="100"></label>
+<label for="sS">Sell-through vs plan <output id="oS">100%</output><input type="range" id="sS" min="50" max="150" step="5" value="100"></label>
+<label for="sC">Contribution per can vs plan <output id="oC">100%</output><input type="range" id="sC" min="80" max="120" step="1" value="100"></label>
+<label for="sCh">Monthly churn <output id="oCh">2.0%</output><input type="range" id="sCh" min="1" max="5" step="0.1" value="2"></label>
+<button type="button" id="reset">Reset to plan</button>
+</div>
+</div>
+</div></section>
+<section class="band panel" id="detail"><div class="wrap">
+<div class="mhead">
+<div><p class="kick">KPI detail</p><h2 id="kName">Active accounts</h2></div>
+<label class="kpick" for="kpi">Choose a KPI<select id="kpi"></select></label>
+</div>
+<p class="lead" id="kDef"></p>
+<div class="kmeta"><div><b>Target</b><span id="kTarget"></span></div><div id="kWhyBox"><b id="kWhyL">How it is used</b><span id="kWhy"></span></div><div><b>Reported by</b><span id="kSrc"></span></div><div><b>Pull on payback (square size)</b><span id="kInf"></span></div></div>
+<div class="cards" id="kCards"></div>
+<div class="kref"><div><b>Where it comes from in the Excel (workbook v9)</b><span id="kXl"></span></div><div><b>Where it comes from in the marketing plan</b><span id="kDoc"></span></div></div>
+<div class="kbox"><h3 id="kChartT"></h3><p id="kChartN"></p><div class="fig" id="kchart"><svg></svg></div><div id="kGoal" hidden></div><div class="legend" id="kLeg"></div></div>
+<p class="note">KPIs and targets: marketing plan, “KPIs and Stop / Go Gates”. Plan series: <span id="kData">data/dashboard.json</span>. Workbook influence: <span id="kInfSrc">decision chart influence data</span> Mapping: active accounts and sell-through use CV3, new accounts CV1, churn CV4, cost per retained account CM2, contribution per can CC10, Singapore distribution XC3, sampling ≈ 10% of CV1. Brand (followers, engagement, aided awareness) is left out of the map: it has no number in the plan and is not in the formula. “Still in play” scales each influence by the share of that KPI’s base (contribution, new accounts, opening cost or volume) left from the selected month, under the simulated actuals. A KPI below its target also grows by twice its shortfall (−20% → ×1.4), so what needs attention stands out. The smallest squares are enlarged to 1.5% of the map so they stay readable.</p>
+</div></section>
+<section class="band"><div class="wrap cols3">
+<div><h3>Size</h3><p>How much the KPI can still move the 36-month payback: the workbook’s months of payback for a ±10% change, on the part of the plan still ahead. Early on, new accounts weigh more; later, what is already built (contribution per can, sell-through) dominates. A KPI below target grows with its shortfall.</p></div>
+<div><h3>Colour</h3><p>The selected month against the KPI’s target in the marketing plan: green above it, red below it, deeper the further away, and amber when it is within ±5% of the target. Some plans sit exactly on their target (churn: 2% a month in the plan, ≤ 2% as the limit), so a month a few percent off is on the line, not a pass or a fail. Until partners report, the values come from the simulated partner data. Days of stock now sit on the Production Runs page, as the Production Run Tracker.</p></div>
+<div><h3>Sources</h3><p>Every KPI names the cells it comes from in the v9 Excel workbook and its row in the marketing plan (“KPIs and Stop / Go Gates”). Hover a square or open its detail to see them.</p></div>
+</div></section>
+<footer class="band"><div class="wrap">9MM export expansion · <a href="index.html">Back to the dashboard</a></div></footer>
+<script src="kpis.js"></script>
+</body></html>

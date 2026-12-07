@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9MM Production Runs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a monthly operating dashboard for the export manager, graphics-desk restraint
+   IDEA a metro line: the 36-month plan is one line, each gate a station, the current month a train
+   PICTURE the gate line on top, then accounts vs plan and cash vs the €500k envelope, then production runs
+   COLOUR white ground, black ink; Spain red, Italy blue, Singapore black; status green / amber / red with words
+   TYPE Figtree 800 for titles and figures, Figtree for text
+   LAYOUT finding + figures + gate line, dashboard band, gate calendar; KPIs, Production Runs and Decision Chart on their own pages */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111111,#eef0f3);--muted:light-dark(#5a6270,#a3abb8);--panel:light-dark(#f2f3f5,#171b22);--line:light-dark(#d9dce1,#2c323c);--es:#e6261f;--it:light-dark(#0a5cff,#5b93ff);--sg:light-dark(#111111,#d7dbe2);--ok:#00a05a;--warn:#ffb400;--bad:#e6261f;--track:light-dark(#111,#eef0f3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;text-wrap:balance;margin:0 0 12px}
+h1{font-size:clamp(32px,4.6vw,50px);letter-spacing:-.015em}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:19px}
+p{max-width:70ch}a{color:var(--it)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:4px solid var(--track);padding:8px max(5vw,16px)}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:18px;color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:0 18px}nav a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+.lead{font-size:19px;color:var(--muted);margin:0 0 20px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin:18px 0 6px}
+.f1{border-top:4px solid var(--track);padding:10px 2px}.f1 b{display:block;font-size:clamp(26px,3vw,36px);font-weight:800;white-space:nowrap}.f1 span{font-size:14px;color:var(--muted)}
+.fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#metro{height:190px;margin-top:10px}
+.metro text{font:600 13px Figtree,Arial,sans-serif;fill:var(--ink)}.metro .sub{font-weight:400;fill:var(--muted)}
+.metro .st{cursor:pointer}.metro .st:focus-visible circle{stroke:var(--it);stroke-width:5}
+.panel{background:var(--panel)}
+.hello{font-size:clamp(34px,5vw,56px);margin:0 0 6px}.intro{font-size:clamp(18px,2vw,22px);max-width:none;margin:0 0 16px}
+.ctrls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.ctrls label{background:var(--bg);padding:10px 12px;font-size:14px;font-weight:600;display:block}
+.ctrls output{float:right;font-weight:800;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin-top:8px;accent-color:var(--ink);height:28px}
+.opts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;margin:0 0 16px}.opts label{display:flex;gap:8px;align-items:center;min-height:44px}
+.opts select{font:inherit;min-height:36px;padding:0 6px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}.opts input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:var(--bg);padding:14px 16px;border-top:6px solid var(--c)}
+.card h3{margin:0 0 4px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.badge{font-size:13px;font-weight:800;padding:3px 8px;color:#111;white-space:nowrap}
+.b-ok{background:var(--ok);color:#fff}.b-warn{background:var(--warn)}.b-bad{background:var(--bad);color:#fff}.b-pre{background:var(--line);color:var(--ink)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:15px;margin:8px 0}.kv b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.act{font-size:15px;margin:8px 0 0;border-left:4px solid var(--c);padding-left:10px}
+.charts{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.box{background:var(--bg);padding:14px 16px}.box h3{margin-bottom:2px}.box p{font-size:14px;color:var(--muted);margin:0 0 6px}
+#acc{height:330px}#cash{height:330px}#prod{height:300px}
+.ax{font:12.5px Figtree,Arial,sans-serif;fill:var(--muted)}.axl{font:600 13px Figtree,Arial,sans-serif;fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:6px 0 0}.legend i{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:6px;background:var(--c)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.now td{background:var(--panel);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.cols3 p{font-size:15px}
+details{background:var(--bg);padding:10px 14px;margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:32px}
+textarea{width:100%;min-height:120px;font:15px ui-monospace,Consolas,monospace;padding:8px;background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+button{font:600 16px Figtree,Arial,sans-serif;min-height:44px;padding:0 16px;background:var(--ink);color:var(--bg);border:0;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--it);outline-offset:2px}
+.note{font-size:14px;color:var(--muted)}.sample{font-size:13px;color:var(--muted);margin:8px 0 0}
+footer{border-top:4px solid var(--track);font-size:14px;color:var(--muted)}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:900px){.ctrls{grid-template-columns:repeat(2,minmax(0,1fr))}.charts,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.cards,.cols3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}#metro{height:150px}}
+.up{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:2px solid var(--ink);color:var(--ink);font-weight:600;cursor:pointer;margin:4px 0}.up input{position:absolute;opacity:0;width:1px;height:1px}.up:focus-within{outline:3px solid var(--it)}
+
+/* Production Runs page */
+.sub2{font-size:clamp(18px,2vw,22px);font-weight:600;color:var(--muted);margin:-6px 0 12px}
+.big{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.big>div{background:var(--bg);padding:14px 16px;border-top:6px solid var(--track)}
+.big .k{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+.big b{display:block;font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.big .hero b{font-size:clamp(56px,8vw,96px)}.big .hero{border-top-color:var(--warn)}
+.big span.s{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.feed{background:var(--panel);border-left:6px solid var(--warn);padding:10px 14px;margin:0 0 12px;font-size:15px;max-width:none}
+@media(max-width:900px){.big{grid-template-columns:repeat(2,minmax(0,1fr))}.big .hero{grid-column:1/-1}}
+@media(max-width:600px){.big{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">9MM · Export gates</a>
+<nav><a href="index.html">Dashboard</a><a href="kpis.html">KPIs</a><a href="production.html" aria-current="page">Production Runs</a><a href="lineage.html">Decision Chart</a></nav></div></header>
+
+<section class="band panel" id="tracker"><div class="wrap">
+<h1>Production Run Tracker</h1>
+<p class="intro" id="scen">Loading the plan…</p>
+<p><button type="button" class="ghost" id="reset">Reset to plan</button> <span class="note" id="rmsg"></span></p>
+<div class="ctrls">
+<label>Month <output id="mv"></output><input type="range" id="m" min="1" max="36" step="1" value="12"></label>
+<label>Day <output id="dv"></output><input type="range" id="d" min="1" max="31" step="1" value="15"></label>
+</div>
+<div class="big">
+<div class="hero"><span class="k">Days until next reorder</span><b id="dNext">–</b><span class="s" id="dNextS"></span></div>
+<div><span class="k">Days of stock</span><b id="dDos">–</b><span class="s" id="dDosS"></span></div>
+<div><span class="k">Cans in stock</span><b id="dStock">–</b><span class="s" id="dStockS"></span></div>
+<div><span class="k">On order</span><b id="dWay">–</b><span class="s" id="dWayS"></span></div>
+</div>
+<p class="feed" role="note"><b>Days of stock will be fed by the partner.</b> Until the partners report their stock and sell-out, the figures here are simulated from the plan and the Dashboard's account sliders.</p>
+<p class="note" id="trule">Timing rule, the same as the estimates below: a 60,000-can run must arrive before stock falls below two months of demand, and it is ordered two months before it arrives (production, plus rail to Koper for Singapore). The reorder date is the first day of that order month; days until next reorder count from the selected day to it. Days of stock = cans in stock on the selected day ÷ the average cans sold a day over the next 30 days.</p>
+</div></section>
+
+<section class="band" id="production"><div class="wrap">
+<h2>Production Run Estimates</h2>
+<p class="sub2">Adjusted for Actual Performance vs Forecast</p>
+<p class="lead" id="plead"></p>
+<div class="two">
+<div><div class="fig" id="prod"><svg></svg></div>
+<div class="legend"><span style="--c:var(--es)"><i></i>Spain</span><span style="--c:var(--it)"><i></i>Italy</span><span style="--c:var(--sg)"><i></i>Singapore</span><span style="--c:var(--warn)"><i></i>Run arrives (60,000 cans)</span></div></div>
+<div><table id="runs"></table>
+<p class="note">Rule: a run of 60,000 cans (the co-packer's run size in the company file) arrives whenever stock would fall below two months of demand; it is ordered two months earlier (production + rail to Koper for Singapore). Shelf life is 24 months from production (company file §7 as corrected on 1 Dec 2026). Cover above eight months would leave retailers less than the two-thirds they expect (16 months) and is flagged.</p></div>
+</div></div></section>
+
+<footer class="band"><div class="wrap">9MM export expansion · <a href="index.html">Back to the dashboard</a></div></footer>
+<script src="engine.js"></script>
+<script src="production.js"></script>
+</body></html>

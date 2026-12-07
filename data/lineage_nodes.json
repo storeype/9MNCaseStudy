@@ -1,1 +1,2356 @@
-{"N":[{"id":"GT","par":["ROOT"],"label":"Entry gates (pass / fail)","kind":"branch","c":["ES","IT","SG","TH","CN"],"refs":[],"detail":"","missing":false,"infv":null},{"id":"AT","par":["ROOT"],"label":"Attractiveness (Step 3)","kind":"branch","c":["ES","IT","SG","TH","CN"],"refs":[],"detail":"","missing":false,"infv":null},{"id":"CP","par":["ROOT"],"label":"Competitive position (Step 4)","kind":"branch","c":["ES","IT","SG","TH","CN"],"refs":[],"detail":"","missing":false,"infv":null},{"id":"EM","par":["ROOT"],"label":"Entry mode (Step 6)","kind":"branch","c":["ES","IT","SG"],"refs":[],"detail":"","missing":false,"infv":null},{"id":"CT","par":["ROOT"],"label":"Case tests (Step 12)","kind":"branch","c":["ES","IT","SG"],"refs":[],"detail":"","missing":false,"infv":null},{"id":"XC","par":["ROOT"],"label":"Cross-country links","kind":"branch","c":["ES","IT","SG"],"refs":[],"detail":"Decisions about one market change the others","missing":false,"infv":null},{"id":"GP","par":["GT"],"label":"Product compliance","kind":"grp","c":["ES","IT","SG","TH","CN"],"refs":[],"detail":"","missing":false,"infv":null},{"id":"GL","par":["GT"],"label":"Legal entry","kind":"grp","c":["ES","IT","SG","TH","CN"],"refs":[],"detail":"","missing":false,"infv":null},{"id":"AM","par":["AT"],"label":"Market (Q)","kind":"grp","c":["ES","IT","SG","TH","CN"],"refs":[],"detail":"","missing":false,"infv":null},{"id":"AA","par":["AT"],"label":"Access and cost","kind":"grp","c":["ES","IT","SG","TH","CN"],"refs":[],"detail":"","missing":false,"infv":null},{"id":"AR","par":["AT"],"label":"Risk","kind":"grp","c":["ES","IT","SG","TH","CN"],"refs":[],"detail":"","missing":false,"infv":null},{"id":"AW","par":["AT"],"label":"Weights and bands","kind":"grp","c":["ES","IT","SG","TH","CN"],"refs":[],"detail":"","missing":false,"infv":null},{"id":"CS","par":["CP"],"label":"Position scores","kind":"grp","c":["ES","IT","SG","TH","CN"],"refs":[],"detail":"","missing":false,"infv":null},{"id":"EMd","par":["EM"],"label":"Route to market","kind":"grp","c":["ES","IT","SG"],"refs":[],"detail":"","missing":false,"infv":null},{"id":"CR","par":["CT"],"label":"Rules of the test","kind":"grp","c":["ES","IT","SG"],"refs":[],"detail":"","missing":false,"infv":null},{"id":"CV","par":["CT"],"label":"Volume (Step 5)","kind":"grp","c":["ES","IT","SG"],"refs":[],"detail":"","missing":false,"infv":null},{"id":"CC","par":["CT"],"label":"Contribution per can","kind":"grp","c":["ES","IT","SG"],"refs":[],"detail":"","missing":false,"infv":null},{"id":"CF","par":["CT"],"label":"Fixed costs","kind":"grp","c":["ES","IT","SG"],"refs":[],"detail":"","missing":false,"infv":null},{"id":"CW","par":["CT"],"label":"Working capital","kind":"grp","c":["ES","IT","SG"],"refs":[],"detail":"","missing":false,"infv":null},{"id":"CPV","par":["CV","CS"],"label":"Position → volume factor","kind":"link","c":["ES","IT","SG"],"refs":["A115","A121"],"detail":"Step 4 score ÷ 3 multiplies new accounts: the competitive position drives volume as well as the matrix","missing":false,"infv":{"ES":2.11,"IT":3.62,"SG":4.42,"ALL":2.72}},{"id":"GP1","par":["GP"],"label":"China caffeine rule","kind":"gate","c":["CN"],"refs":["S66","A69","A78"],"detail":"GB 2760: caffeine only in cola drinks → China fails the product gate (No-Go)","missing":false,"infv":null},{"id":"GP2","par":["GP"],"label":"Thailand 50 mg cap","kind":"gate","c":["TH"],"refs":["S69","A62"],"detail":"Thai FDA cap; separate recipe needed","missing":false,"infv":null},{"id":"GP3","par":["GP"],"label":"Ashwagandha form (EU)","kind":"gate","c":["ES","IT"],"refs":["A199","S196"],"detail":"Pass: compliant form, covered by EU, French and Swiss declarations of conformity (case §8, professor 1 Dec 2026); no documentation cost. Residual botanical regulatory risk in Step 11 R1 (5% × €10k)","missing":false,"infv":null},{"id":"GP4","par":["GP"],"label":"Nutri-Grade label","kind":"gate","c":["SG"],"refs":["S157","A147"],"detail":"Body (after the sugar cut) and Black × ROG both target Grade B (A192)","missing":false,"infv":null},{"id":"GP6","par":["GP"],"label":"Singapore sweeteners","kind":"gate","c":["SG"],"refs":["S158"],"detail":"","missing":false,"infv":null},{"id":"GL1","par":["GL"],"label":"Importer paperwork rule","kind":"gate","c":["ES","IT","SG","TH","CN"],"refs":["A71"],"detail":"Routine importer registration = conditional pass","missing":false,"infv":null},{"id":"GL2","par":["GL"],"label":"Thai wholesale restriction","kind":"gate","c":["TH"],"refs":["S123","A109"],"detail":"","missing":false,"infv":null},{"id":"GL3","par":["GL"],"label":"EU word mark","kind":"gate","c":["ES","IT"],"refs":["S141"],"detail":"Only 3D marks of the old can; word mark not filed (I59)","missing":true,"infv":null},{"id":"GL4","par":["GL"],"label":"Singapore trademark","kind":"gate","c":["SG"],"refs":["S128","S21"],"detail":"No 9MM record in Singapore; file 6–9 months ahead (I20)","missing":true,"infv":null},{"id":"AM1","par":["AM"],"label":"Market size","kind":"matrix","c":["ES","IT","SG","TH","CN"],"refs":["A60","A81"],"detail":"","missing":false,"infv":null},{"id":"AM2","par":["AM"],"label":"Cultural receptivity","kind":"matrix","c":["ES","IT","SG","TH","CN"],"refs":["S50","A55"],"detail":"","missing":false,"infv":null},{"id":"AM3","par":["AM"],"label":"Consumption per capita","kind":"matrix","c":["ES","IT","SG","TH","CN"],"refs":["A75"],"detail":"","missing":false,"infv":null},{"id":"AM4","par":["AM"],"label":"Local price basket","kind":"matrix","c":["ES","IT","SG","TH","CN"],"refs":["S86","A74"],"detail":"","missing":false,"infv":null},{"id":"AM5","par":["AM"],"label":"Target segment 18–34","kind":"matrix","c":["ES","IT","SG","TH","CN"],"refs":["S94"],"detail":"","missing":false,"infv":null},{"id":"AA1","par":["AA"],"label":"Effective duty","kind":"matrix","c":["ES","IT","SG","TH","CN"],"refs":["S100","S105","A95"],"detail":"","missing":false,"infv":null},{"id":"AA2","par":["AA"],"label":"Transit time","kind":"matrix","c":["ES","IT","SG","TH","CN"],"refs":["A98","S112"],"detail":"","missing":false,"infv":null},{"id":"AA3","par":["AA"],"label":"Language and taste","kind":"matrix","c":["ES","IT","SG","TH","CN"],"refs":["A49","A56"],"detail":"","missing":false,"infv":null},{"id":"AR1","par":["AR"],"label":"Country risk","kind":"matrix","c":["ES","IT","SG","TH","CN"],"refs":["S77","A67"],"detail":"","missing":false,"infv":null},{"id":"AR2","par":["AR"],"label":"Business climate","kind":"matrix","c":["ES","IT","SG","TH","CN"],"refs":["S77","A79"],"detail":"","missing":false,"infv":null},{"id":"AR3","par":["AR"],"label":"Corruption (CPI)","kind":"matrix","c":["ES","IT","SG","TH","CN"],"refs":["S52"],"detail":"","missing":false,"infv":null},{"id":"AR4","par":["AR"],"label":"IP protection","kind":"matrix","c":["ES","IT","SG","TH","CN"],"refs":["S53"],"detail":"","missing":false,"infv":null},{"id":"AR5","par":["AR"],"label":"Currency volatility","kind":"matrix","c":["ES","IT","SG","TH","CN"],"refs":["S93","A87"],"detail":"","missing":false,"infv":null},{"id":"AW1","par":["AW"],"label":"Category weights","kind":"matrix","c":["ES","IT","SG","TH","CN"],"refs":["A50","A51"],"detail":"","missing":false,"infv":null},{"id":"AW2","par":["AW"],"label":"Score thresholds","kind":"matrix","c":["ES","IT","SG","TH","CN"],"refs":["A52"],"detail":"","missing":false,"infv":null},{"id":"CS1","par":["CS"],"label":"Seven criterion scores","kind":"matrix","c":["ES","IT","SG","TH","CN"],"refs":["A121"],"detail":"Colleague judgement; also scales volume (see the position → volume link)","missing":false,"infv":null},{"id":"CS2","par":["CS","CC"],"label":"Shelf prices vs leaders","kind":"model","c":["ES","IT","SG"],"refs":["S143","S197","S198","S199","A119","A145"],"detail":"Feeds the price gap in Step 4 and P_net in Step 5: the most influential input in the model. Spain S143/S197, Italy S198, Singapore S199 (replaces S138)","missing":false,"infv":{"ES":7.06,"IT":11.07,"SG":11.69,"ALL":8.5}},{"id":"CS3","par":["CS"],"label":"Singapore halal (market size)","kind":"matrix","c":["SG"],"refs":["A168","A170","S161"],"detail":"Voluntary (MUIS): affects ~20% of the 18–34 target, not entry; certificate expected by ≈ month 7","missing":false,"infv":null},{"id":"CS4","par":["CS"],"label":"Singapore range: Body + ROG","kind":"matrix","c":["SG"],"refs":["A192","A147"],"detail":"Body after the sugar cut + Black × ROG; ROG recipe and ASUS licence unconfirmed (I72, I73)","missing":false,"infv":null},{"id":"CS5","par":["CS"],"label":"Zone thresholds","kind":"matrix","c":["ES","IT","SG","TH","CN"],"refs":["A122"],"detail":"","missing":false,"infv":null},{"id":"CS6","par":["CS"],"label":"ROG licence royalty","kind":"model","c":["SG"],"refs":["S201","A206"],"detail":"Modelled 2 Dec: 5.6% of P_net on Black × ROG cans (50% of Singapore volume); Singapore payback 43 → 46, portfolio 35 → 36","missing":false,"infv":{"ES":0,"IT":0,"SG":1.25,"ALL":0.1}},{"id":"EM1","par":["EMd"],"label":"Exclusive importer route","kind":"matrix","c":["ES","IT","SG"],"refs":["A123"],"detail":"Importer/distributor scores 4.3 (colleague); group to confirm (I02)","missing":false,"infv":null},{"id":"EM2","par":["EMd"],"label":"Subsidiary cost","kind":"matrix","c":["ES","IT","SG"],"refs":["A124"],"detail":"","missing":false,"infv":null},{"id":"EM3","par":["EMd"],"label":"Exporting entity","kind":"matrix","c":["ES","IT","SG"],"refs":["A94"],"detail":"9MM Europe exports (Peter, I03)","missing":false,"infv":null},{"id":"CR1","par":["CR"],"label":"€500k, 15% ROI, 36 months","kind":"rule","c":["ES","IT","SG"],"refs":["S01"],"detail":"Case §10 – defines the test","missing":false,"infv":null},{"id":"CR2","par":["CR"],"label":"Capital I and payback method","kind":"rule","c":["ES","IT","SG"],"refs":["A162"],"detail":"I = peak cash need; payback = first month cumulative cash ≥ 0 (colleague method)","missing":false,"infv":null},{"id":"CR3","par":["CR"],"label":"Payback clock start","kind":"rule","c":["ES","IT","SG"],"refs":["A169"],"detail":"All three launch in month 1, so model month and own launch coincide; per-country vs portfolio reading still open (I87)","missing":false,"infv":null},{"id":"CV1","par":["CV"],"label":"New accounts per month","kind":"model","c":["ES","IT","SG"],"refs":["A115","A186","A182"],"detail":"55 ES / 42 IT / 8 SG a month – credible band (A175–A177)","missing":false,"infv":{"ES":2.11,"IT":3.62,"SG":4.42,"ALL":2.72}},{"id":"CV3","par":["CV"],"label":"Sell-through 60 cans (Italy 30.3)","kind":"model","c":["ES","IT","SG"],"refs":["A116","A188"],"detail":"","missing":false,"infv":{"ES":2.3,"IT":4.02,"SG":4.61,"ALL":2.96}},{"id":"CV4","par":["CV"],"label":"Churn 2% a month","kind":"model","c":["ES","IT","SG"],"refs":["A184"],"detail":"","missing":false,"infv":{"ES":0.32,"IT":0.85,"SG":1.13,"ALL":0.51}},{"id":"CV5","par":["CV"],"label":"Opening order and ramp","kind":"model","c":["ES","IT","SG"],"refs":["A116"],"detail":"","missing":false,"infv":{"ES":0.01,"IT":0.03,"SG":0.0,"ALL":0.0}},{"id":"CV6","par":["CV"],"label":"Singapore launch month","kind":"model","c":["SG"],"refs":["A193","A171"],"detail":"Month 1 soft launch, non-halal until ≈ month 7 (A193); ±6 months shown","missing":false,"infv":{"ES":0.03,"IT":0.04,"SG":5.72,"ALL":0.48}},{"id":"CC3","par":["CC"],"label":"VAT / GST","kind":"model","c":["ES","IT","SG"],"refs":["S131","A16"],"detail":"","missing":false,"infv":{"ES":1.15,"IT":1.86,"SG":0.98,"ALL":1.32}},{"id":"CC4","par":["CC"],"label":"Retailer margin 30%","kind":"model","c":["ES","IT","SG"],"refs":["A113"],"detail":"Mid-point assumption; UK/US benchmark only (I56)","missing":false,"infv":{"ES":2.87,"IT":4.47,"SG":5.19,"ALL":3.48}},{"id":"CC5","par":["CC"],"label":"Distributor margin 25%","kind":"model","c":["ES","IT","SG"],"refs":["A113"],"detail":"Mid-point assumption (I56)","missing":false,"infv":{"ES":2.22,"IT":3.46,"SG":4.01,"ALL":2.7}},{"id":"CC6","par":["CC"],"label":"Italy sugar tax","kind":"model","c":["IT"],"refs":["S132","S133","A137"],"detail":"","missing":false,"infv":{"ES":0.0,"IT":0.1,"SG":0.0,"ALL":0.02}},{"id":"CC8","par":["CC"],"label":"Variable selling 4%","kind":"model","c":["ES","IT","SG"],"refs":["S01","A03"],"detail":"","missing":false,"infv":{"ES":0.29,"IT":0.44,"SG":0.43,"ALL":0.34}},{"id":"CC9","par":["CC"],"label":"Losses 3%","kind":"model","c":["ES","IT","SG"],"refs":["S01","A02"],"detail":"","missing":false,"infv":{"ES":0.12,"IT":0.18,"SG":0.16,"ALL":0.14}},{"id":"CC10","par":["CC"],"label":"Production cost €0.40","kind":"model","c":["ES","IT","SG"],"refs":["S01","A01"],"detail":"","missing":false,"infv":{"ES":3.89,"IT":5.8,"SG":5.6,"ALL":4.52}},{"id":"CC11","par":["CC"],"label":"Road freight (full truck)","kind":"model","c":["ES","IT"],"refs":["A97","S115"],"detail":"No carrier quote (I17)","missing":false,"infv":{"ES":0.34,"IT":0.22,"SG":0.0,"ALL":0.3}},{"id":"CC12","par":["CC"],"label":"Groupage / part-load rates","kind":"model","c":["ES","IT"],"refs":["A159"],"detail":"€0.06 / €0.10 unsourced (colleague)","missing":false,"infv":{"ES":0.03,"IT":0.17,"SG":0.0,"ALL":0.07}},{"id":"CC13","par":["CC"],"label":"Singapore LCL cost","kind":"model","c":["SG"],"refs":["A163","S155"],"detail":"€0.115 per can deducted from P_net plus the BCRS fee €0.022 (A195); quote needed","missing":false,"infv":{"ES":0,"IT":0,"SG":1.4,"ALL":0.12}},{"id":"CC14","par":["CC"],"label":"Trade discount grid","kind":"model","c":["ES","IT","SG"],"refs":["A154"],"detail":"Moves the list price only, not contribution","missing":false,"infv":{"ES":0,"IT":0,"SG":0,"ALL":0}},{"id":"CH1","par":["CF"],"label":"Export manager salary","kind":"model","c":["ES","IT","SG"],"refs":["S139","A140"],"detail":"","missing":false,"infv":{"ES":0.81,"IT":0.91,"SG":0.0,"ALL":0.74}},{"id":"CH2","par":["CF"],"label":"Employer charges 45%","kind":"model","c":["ES","IT","SG"],"refs":["A126"],"detail":"Payroll simulation to confirm","missing":false,"infv":{"ES":0.11,"IT":0.13,"SG":0.0,"ALL":0.1}},{"id":"CH3","par":["CF"],"label":"Travel","kind":"model","c":["ES","IT","SG"],"refs":["A128"],"detail":"","missing":false,"infv":{"ES":0.06,"IT":0.17,"SG":0.56,"ALL":0.14}},{"id":"CM1","par":["CF"],"label":"Seed marketing budgets","kind":"model","c":["ES","IT","SG"],"refs":["A132"],"detail":"","missing":false,"infv":{"ES":0.56,"IT":1.4,"SG":2.41,"ALL":0.96}},{"id":"CM2","par":["CF"],"label":"Account-opening cost","kind":"model","c":["ES","IT","SG"],"refs":["A130"],"detail":"","missing":false,"infv":{"ES":0.37,"IT":0.82,"SG":0.4,"ALL":0.48}},{"id":"CM3","par":["CF"],"label":"Product adaptations","kind":"model","c":["ES","IT","SG"],"refs":["A131","A164"],"detail":"","missing":false,"infv":{"ES":0.04,"IT":0.07,"SG":0.48,"ALL":0.11}},{"id":"CM4","par":["CF"],"label":"Marketing from year 4","kind":"model","c":["ES","IT","SG"],"refs":["A151"],"detail":"","missing":false,"infv":{"ES":0.08,"IT":0.51,"SG":1.03,"ALL":0.25}},{"id":"CK1","par":["CF"],"label":"Risk register costs","kind":"model","c":["ES","IT","SG"],"refs":["A134","A199","A200"],"detail":"","missing":false,"infv":{"ES":0.21,"IT":0.29,"SG":0.42,"ALL":0.25}},{"id":"CK4","par":["CF"],"label":"Uncosted items","kind":"model","c":["ES","IT","SG"],"refs":["S195"],"detail":"L/C fees only; product liability now in R14 (€3k a year), trademarks filed by parent legal (A194)","missing":true,"infv":{"ES":0.23,"IT":0.44,"SG":0.95,"ALL":0.39}},{"id":"CW1","par":["CW"],"label":"Stock + receivables days","kind":"model","c":["ES","IT","SG"],"refs":["A160"],"detail":"","missing":false,"infv":{"ES":0.76,"IT":0.76,"SG":0.32,"ALL":0.7}},{"id":"XC1","par":["XC"],"label":"Shared export manager","kind":"couple","c":["ES","IT"],"refs":["A161"],"detail":"Spain and Italy split one €93k manager by volume; Singapore adds travel only, the importer does the field work (A193)","missing":false,"infv":{"ES":5.5,"IT":15,"SG":0,"ALL":9}},{"id":"XC2","par":["XC"],"label":"€500k envelope","kind":"couple","c":["ES","IT","SG"],"refs":["S01","A162","A167"],"detail":"Capital Spain €120k + Italy €105k + Singapore €55k = €280k; portfolio peak €266k (troughs in different months); low case peak €466k, inside €500k","missing":false,"infv":{"ES":2,"IT":2,"SG":1,"ALL":3}},{"id":"XC3","par":["XC"],"label":"Gates: A, B and 7-Eleven","kind":"couple","c":["ES","IT","SG"],"refs":["A193","A133","A185"],"detail":"All three launch in month 1; Gate B (month 12) continue ≥ 60% / exit < 40%; a 7-Eleven listing by month 13 moves portfolio payback 36 → 34","missing":false,"infv":{"ES":0,"IT":0,"SG":13.9,"ALL":1.8}},{"id":"CM5","par":["CF"],"label":"Contract drafting (parent legal)","kind":"model","c":["ES","IT","SG"],"refs":["A194"],"detail":"Done by the parent group legal department: no new cash; €12k memo if outside counsel is needed","missing":false,"infv":{"ES":0.3,"IT":0.5,"SG":1.1,"ALL":0.45}}],"REG":{"A01":["Y","Every export can is newly produced at €0.40; the existing 200k and new"],"A02":["Y","Losses on the cost side only: cans produced = cans sold × 1.03"],"A03":["Y","4% variable sales expense applied to net price, i.e. revenue after the"],"A109":["Y","Thailand: foreign-owned wholesale is restricted unless each store has "],"A113":["R","Step 5: retailer margin 30% of shelf price excl. VAT and distributor m"],"A115":["R","Account model: 20 (ES), 18 (IT), 8 (SG) new accounts a month × Step 4 "],"A116":["R","Sell-through 40 / 60 / 80 cans per account per month and churn 5 / 3 /"],"A119":["R","Singapore target shelf price S$2.90 incl. GST (parity with Red Bull re"],"A121":["Y","Step 4 competitive scores (7 criteria, 1–5 vs leaders) and country-spe"],"A122":["Y","Two-axis matrix bands at thirds of the 1–5 scale: High ≥ 3.67, Low < 2"],"A123":["Y","Entry-mode scoring weights: capital 20%, fixed cost vs payback 20%, sp"],"A124":["R","Own sales subsidiary would add ~€120k fixed cost a year"],"A126":["R","Export manager in Paris: €50k gross + €5k bonus, French employer charg"],"A128":["R","Travel: 6 trips × €600 a year to Spain and Italy, 2 × €2,500 to Singap"],"A130":["R","Account-opening cost a ≈ €35: one free case at cost + €12 POS kit + €1"],"A131":["R","Product adaptations ≈ €26k one-off (artwork, Body sugar cut, ashwagand"],"A132":["Y","Seed marketing budgets (distributor launch, sampling, gaming/ROG, gym,"],"A133":["Y","Month-12 gate: continue if active accounts ≥ 60% of base, exit below 4"],"A134":["Y","Risk register: 16 risks with judgement probabilities and costs; P band"],"A137":["Y","Italy sugar tax €10/hl on Active Body (35% of the mix) from 2027, paid"],"A140":["Y","Export manager gross salary set at the Hays 2026 median €59.4k (+€5k b"],"A145":["Y","Spain competitor benchmark: Red Bull for the price score (same 250 ml "],"A147":["Y","Singapore range = Active Mind + Black × ROG (replacing Active Body). R"],"A151":["R","Step 12: marketing from launch year 4 held at the launch-year-3 level "],"A154":["Y","Trade discount grid re-based on importer orders: C (1–4 pallets) 0%, D"],"A159":["Y","Step 12 logistics by monthly volume: ≥ 20,000 cans → full-truck L (Ste"],"A16":["R","Indicative VAT/GST rates: Italy 22%, Spain 21%, China 13%, Thailand 7%"],"A160":["Y","Step 12 working capital = 45 days of stock at cost + 30 days receivabl"],"A161":["Y","Step 12 HR basis 2: Spain and Italy carry the export manager (€93.4k, "],"A162":["Y","Step 12 capital I per market = base-case peak cash need (first 60 mont"],"A163":["Y","Singapore P_net in Step 12 = Step 5 distributor landed cost less €0.11"],"A164":["Y","Step 12 adds contract drafting €4k per market and Singapore other recu"],"A167":["Y","Fourth Step 12 scenario: low case with the contract minimum (A156) – e"],"A168":["Y","Selling non-halal-certified cans in Singapore before certification is "],"A169":["Y","In the phased plan (Singapore launch month 13) the halal lead time (≈ "],"A170":["R","Halal overlap with 9MM's Singapore target: Muslims ≈ 20% of residents "],"A171":["Y","Singapore soft launch in month 1 (non-halal, certification started at "],"A182":["Y","Spain and Italy base gross new accounts raised to the credible band (A"],"A184":["Y","Base churn 2%/month (21.5%/yr), low case 3%, high case 1.5%; Step 12 s"],"A185":["Y","Singapore chain-listing gate: 7-Eleven ≈450 stores (Cheers + FairPrice"],"A186":["Y","Spain base gross new accounts raised from 37 to 55 a month (≈7.5 net p"],"A188":["Y","Option D adopted as base (Peter, 1 Dec): Italy sell-through multiplier"],"A192":["Y","Singapore range = Active Body after the sugar cut (< 5 g/100 ml, Nutri"],"A193":["Y","Singapore soft launch in month 1 with no extra people: the importer do"],"A194":["Y","Contract drafting for the three distributor/importer contracts (€4k ea"],"A199":["Y","Ashwagandha (case §8, professor 1 Dec 2026): Active Mind uses a compli"],"A200":["Y","Shelf life 24 months from production (professor's correction of case §"],"A49":["Y","Food-taste similarity to France (Kohler & Wunderlich dataset) used as "],"A50":["Y","Primary weighting: category weights split across criteria; equal weigh"],"A51":["Y","Category weights justified by their link to the profit formula (price,"],"A52":["R","Draft score thresholds (1–5 bands) set by judgement; to be checked aga"],"A55":["Y","Hofstede scores: use the 2023 values from The Culture Factor (individu"],"A56":["Y","Language score: 5 = English/French usable; 4 = Romance language, Latin"],"A60":["R","Market size uses mixed bases: grocery-retail data for Italy/Spain (sca"],"A62":["Y","Thailand product-compliance gate: Conditional – 70 mg caffeine per can"],"A67":["Y","Italy's Coface rating taken as B (Spanish press, late 2025); this driv"],"A69":["Y","China product gate: Fail as formulated – 9MM's 28 mg/100 ml caffeine i"],"A71":["Y","Legal-entry gate reworded: routine importer paperwork = 'Conditional p"],"A74":["R","Local price = average of a three-item basket per 250 ml (leader, secon"],"A75":["R","Consumption per capita derived as market value ÷ basket price per litr"],"A78":["Y","China removed from the scoring (failed product gate) and shown in red;"],"A79":["Y","Payment risk (days) replaced by Coface business-climate rating (A1 = 5"],"A81":["Y","Market size re-banded as share of the market 9MM needs for its base-ca"],"A87":["Y","Currency risk scored from 1-year volatility of daily ECB rates (std. d"],"A94":["Y","EORI for the exporting entity now; REX registration before the EU–Thai"],"A95":["Y","Matrix duty criterion: Italy, Spain, Singapore 0% → 5; Thailand 30% → "],"A97":["R","L per can: Italy €0.020, Spain €0.037–0.047 (DAP, full truck); Asia ≈ "],"A98":["Y","Matrix transit criterion: Italy ~2, Spain ~3, Singapore ~50, Thailand "],"S01":["G","9MM – Company file, student version (International Trade Strategy case"],"S100":["Y","Import procedures – dutiable goods"],"S105":["Y","EFTA–Thailand FTA, Annex II Appendix 1 – Thailand tariff schedule (bas"],"S112":["Y","Slovenia to Singapore by container ship"],"S115":["Y","European road freight rate benchmark Q1–Q3 2026"],"S123":["Y","FAQ – Minimum capital for retail and wholesale (Foreign Business Act L"],"S128":["Y","Trademark costs and timelines in Singapore and Thailand"],"S131":["Y","Tipos impositivos en el IVA 2026"],"S132":["Y","The Italian Government defers the Plastic Tax and Sugar Tax (CdM 14 Oc"],"S133":["Y","Budget Bill: another six-month delay on the way for the Sugar and Plas"],"S138":["Y","Red Bull regular 250 ml, 2-pack (S$2.98 per can)"],"S139":["Y","Salary guide 2026 – export zone manager (France), median €59.4k"],"S141":["Y","EUIPO eSearch records 010102226, 008454688 (3D shape, 9MM Suisse SA) a"],"S143":["R","Supermarket price listings: Mercadona Red Bull 250 ml €1.69, Monster 5"],"S155":["R","LCL freight rate guides 2026"],"S157":["Y","Singapore – mandatory nutrition labelling and advertising prohibitions"],"S158":["Y","What are the permitted sweetening agents in Singapore?"],"S161":["Y","MUIS – About Halal certification; ask.gov.sg MUIS answers ('Halal cert"],"S195":["Y","Product liability insurance cost benchmarks for small food and beverag"],"S196":["Y","Professor's email to the class (1 Dec 2026): (1) ashwagandha is used i"],"S21":["Y","Global Brand Database search: brand name = '9MM' (exact), 56 results, "],"S50":["Y","Hofstede country scores (France, Italy, Spain, China, Thailand, Singap"],"S52":["R","Corruption Perceptions Index 2025 (country table)"],"S53":["R","2026 International IP Index – rankings"],"S66":["Y","GB 2760-2024 National food safety standard – Standard for the use of f"],"S69":["Y","Thai FDA Order 185/2534 on caffeine-containing beverages"],"S77":["Y","Coface country risk files: Italy, Spain, China, Thailand, Singapore"],"S86":["Y","Retail price checks: FairPrice / foodpanda (SG), El Corte Inglés (ES),"],"S93":["Y","ECB euro reference rates THB and SGD, daily 1999–19 Nov 2026 (file ECB"],"S94":["Y","World Population Prospects"],"S197":["Y","Spain shelf-price scan: Celsius, NOCCO, Monster, Red Bull (Findit/retailers)"],"S198":["Y","Italy shelf-price scan: Red Bull Carrefour €1.59, Esselunga €1.65, Coop €1.34"],"S199":["Y","Singapore shelf-price scan (FairPrice): Red Bull S$2.80 a can, Monster S$2.95"],"S201":["Y","The Licensing Letter: food/beverage royalty average 5.6% (range 1–10%)"],"A206":["Y","ROG royalty 5.6% of P_net on 50% of Singapore cans"]},"COUNTRY":{"ES":["Spain","Staged Go","Return 295% · payback 31 mo"],"IT":["Italy","Staged Go","Return 119% · payback 44 mo"],"SG":["Singapore","Soft launch","Return 92% · payback 47 mo"],"TH":["Thailand","No-Go phase 1","Price gap, duty, 50 mg"],"CN":["China","No-Go","Fails product gate"]},"CHECKED":["S01"],"INFSRC":"Line widths: change in payback (months) for a ±10% move in each input, one at a time, on the round-19b workbook run after the professor’s corrections (1 Dec 2026; base portfolio payback 35.4 months, fractional)."}
+{
+ "N": [
+  {
+   "id": "GT",
+   "par": [
+    "ROOT"
+   ],
+   "label": "Entry gates (pass / fail)",
+   "kind": "branch",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "AT",
+   "par": [
+    "ROOT"
+   ],
+   "label": "Attractiveness (market screening)",
+   "kind": "branch",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "CP",
+   "par": [
+    "ROOT"
+   ],
+   "label": "Competitive position",
+   "kind": "branch",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "EM",
+   "par": [
+    "ROOT"
+   ],
+   "label": "Entry mode",
+   "kind": "branch",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "CT",
+   "par": [
+    "ROOT"
+   ],
+   "label": "Investment tests (financial model)",
+   "kind": "branch",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "XC",
+   "par": [
+    "ROOT"
+   ],
+   "label": "Cross-country links",
+   "kind": "branch",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [],
+   "detail": "Decisions about one market change the others",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "GP",
+   "par": [
+    "GT"
+   ],
+   "label": "Product compliance",
+   "kind": "grp",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "GL",
+   "par": [
+    "GT"
+   ],
+   "label": "Legal entry",
+   "kind": "grp",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "AM",
+   "par": [
+    "AT"
+   ],
+   "label": "Market (Q)",
+   "kind": "grp",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "AA",
+   "par": [
+    "AT"
+   ],
+   "label": "Access and cost",
+   "kind": "grp",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "AR",
+   "par": [
+    "AT"
+   ],
+   "label": "Risk",
+   "kind": "grp",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "AW",
+   "par": [
+    "AT"
+   ],
+   "label": "Weights and bands",
+   "kind": "grp",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "CS",
+   "par": [
+    "CP"
+   ],
+   "label": "Position scores",
+   "kind": "grp",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "EMd",
+   "par": [
+    "EM"
+   ],
+   "label": "Route to market",
+   "kind": "grp",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "CR",
+   "par": [
+    "CT"
+   ],
+   "label": "Rules of the test",
+   "kind": "grp",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "CV",
+   "par": [
+    "CT"
+   ],
+   "label": "Volume (market forecast)",
+   "kind": "grp",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "CC",
+   "par": [
+    "CT"
+   ],
+   "label": "Contribution per can",
+   "kind": "grp",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "CF",
+   "par": [
+    "CT"
+   ],
+   "label": "Fixed costs",
+   "kind": "grp",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "CW",
+   "par": [
+    "CT"
+   ],
+   "label": "Working capital",
+   "kind": "grp",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "CPV",
+   "par": [
+    "CV",
+    "CS"
+   ],
+   "label": "Position → volume factor",
+   "kind": "link",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A115",
+    "A121"
+   ],
+   "detail": "Competitive-position score ÷ 3 multiplies new accounts: the competitive position drives volume as well as the matrix",
+   "missing": false,
+   "infv": {
+    "ES": 2.11,
+    "IT": 3.62,
+    "SG": 4.42,
+    "ALL": 2.72
+   }
+  },
+  {
+   "id": "GP1",
+   "par": [
+    "GP"
+   ],
+   "label": "China caffeine rule",
+   "kind": "gate",
+   "c": [
+    "CN"
+   ],
+   "refs": [
+    "S66",
+    "A69",
+    "A78"
+   ],
+   "detail": "GB 2760: caffeine only in cola drinks → China fails the product gate (No-Go)",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "GP2",
+   "par": [
+    "GP"
+   ],
+   "label": "Thailand 50 mg cap",
+   "kind": "gate",
+   "c": [
+    "TH"
+   ],
+   "refs": [
+    "S69",
+    "A62"
+   ],
+   "detail": "Thai FDA cap; separate recipe needed",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "GP3",
+   "par": [
+    "GP"
+   ],
+   "label": "Ashwagandha form (EU)",
+   "kind": "gate",
+   "c": [
+    "ES",
+    "IT"
+   ],
+   "refs": [
+    "A199",
+    "S196"
+   ],
+   "detail": "Pass: compliant form, covered by EU, French and Swiss declarations of conformity (company file §8, expert review of 1 Dec 2026); no documentation cost. Residual botanical regulatory risk in risk register R1 (5% × €10k)",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "GP4",
+   "par": [
+    "GP"
+   ],
+   "label": "Nutri-Grade label",
+   "kind": "gate",
+   "c": [
+    "SG"
+   ],
+   "refs": [
+    "S157",
+    "A147"
+   ],
+   "detail": "Body (after the sugar cut) and Black × ROG both target Grade B (A192)",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "GP6",
+   "par": [
+    "GP"
+   ],
+   "label": "Singapore sweeteners",
+   "kind": "gate",
+   "c": [
+    "SG"
+   ],
+   "refs": [
+    "S158"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "GL1",
+   "par": [
+    "GL"
+   ],
+   "label": "Importer paperwork rule",
+   "kind": "gate",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [
+    "A71"
+   ],
+   "detail": "Routine importer registration = conditional pass",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "GL2",
+   "par": [
+    "GL"
+   ],
+   "label": "Thai wholesale restriction",
+   "kind": "gate",
+   "c": [
+    "TH"
+   ],
+   "refs": [
+    "S123",
+    "A109"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "GL3",
+   "par": [
+    "GL"
+   ],
+   "label": "EU word mark",
+   "kind": "gate",
+   "c": [
+    "ES",
+    "IT"
+   ],
+   "refs": [
+    "S141"
+   ],
+   "detail": "Only 3D marks of the old can; word mark not filed (I59)",
+   "missing": true,
+   "infv": null
+  },
+  {
+   "id": "GL4",
+   "par": [
+    "GL"
+   ],
+   "label": "Singapore trademark",
+   "kind": "gate",
+   "c": [
+    "SG"
+   ],
+   "refs": [
+    "S128",
+    "S21"
+   ],
+   "detail": "No 9MM record in Singapore; file 6–9 months ahead (I20)",
+   "missing": true,
+   "infv": null
+  },
+  {
+   "id": "AM1",
+   "par": [
+    "AM"
+   ],
+   "label": "Market size",
+   "kind": "matrix",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [
+    "A60",
+    "A81"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "AM2",
+   "par": [
+    "AM"
+   ],
+   "label": "Cultural receptivity",
+   "kind": "matrix",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [
+    "S50",
+    "A55"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "AM3",
+   "par": [
+    "AM"
+   ],
+   "label": "Consumption per capita",
+   "kind": "matrix",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [
+    "A75"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "AM4",
+   "par": [
+    "AM"
+   ],
+   "label": "Local price basket",
+   "kind": "matrix",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [
+    "S86",
+    "A74"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "AM5",
+   "par": [
+    "AM"
+   ],
+   "label": "Target segment 18–34",
+   "kind": "matrix",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [
+    "S94"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "AA1",
+   "par": [
+    "AA"
+   ],
+   "label": "Effective duty",
+   "kind": "matrix",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [
+    "S100",
+    "S105",
+    "A95"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "AA2",
+   "par": [
+    "AA"
+   ],
+   "label": "Transit time",
+   "kind": "matrix",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [
+    "A98",
+    "S112"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "AA3",
+   "par": [
+    "AA"
+   ],
+   "label": "Language and taste",
+   "kind": "matrix",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [
+    "A49",
+    "A56"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "AR1",
+   "par": [
+    "AR"
+   ],
+   "label": "Country risk",
+   "kind": "matrix",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [
+    "S77",
+    "A67"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "AR2",
+   "par": [
+    "AR"
+   ],
+   "label": "Business climate",
+   "kind": "matrix",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [
+    "S77",
+    "A79"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "AR3",
+   "par": [
+    "AR"
+   ],
+   "label": "Corruption (CPI)",
+   "kind": "matrix",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [
+    "S52"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "AR4",
+   "par": [
+    "AR"
+   ],
+   "label": "IP protection",
+   "kind": "matrix",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [
+    "S53"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "AR5",
+   "par": [
+    "AR"
+   ],
+   "label": "Currency volatility",
+   "kind": "matrix",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [
+    "S93",
+    "A87"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "AW1",
+   "par": [
+    "AW"
+   ],
+   "label": "Category weights",
+   "kind": "matrix",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [
+    "A50",
+    "A51"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "AW2",
+   "par": [
+    "AW"
+   ],
+   "label": "Score thresholds",
+   "kind": "matrix",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [
+    "A52"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "CS1",
+   "par": [
+    "CS"
+   ],
+   "label": "Seven criterion scores",
+   "kind": "matrix",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [
+    "A121"
+   ],
+   "detail": "Team judgement; also scales volume (see the position → volume link)",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "CS2",
+   "par": [
+    "CS",
+    "CC"
+   ],
+   "label": "Shelf prices vs leaders",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "S143",
+    "S197",
+    "S198",
+    "S199",
+    "A119",
+    "A145"
+   ],
+   "detail": "Feeds the price gap in the competitive position and P_net in the market forecast: the most influential input in the model. Spain S143/S197, Italy S198, Singapore S199 (replaces S138)",
+   "missing": false,
+   "infv": {
+    "ES": 7.06,
+    "IT": 11.07,
+    "SG": 11.69,
+    "ALL": 8.5
+   }
+  },
+  {
+   "id": "CS3",
+   "par": [
+    "CS"
+   ],
+   "label": "Singapore halal (market size)",
+   "kind": "matrix",
+   "c": [
+    "SG"
+   ],
+   "refs": [
+    "A168",
+    "A170",
+    "S161"
+   ],
+   "detail": "Voluntary (MUIS): affects ~20% of the 18–34 target, not entry; certificate expected by ≈ month 7",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "CS4",
+   "par": [
+    "CS"
+   ],
+   "label": "Singapore range: Body + ROG",
+   "kind": "matrix",
+   "c": [
+    "SG"
+   ],
+   "refs": [
+    "A192",
+    "A147"
+   ],
+   "detail": "Body after the sugar cut + Black × ROG; ROG recipe and ASUS licence unconfirmed (I72, I73)",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "CS5",
+   "par": [
+    "CS"
+   ],
+   "label": "Zone thresholds",
+   "kind": "matrix",
+   "c": [
+    "ES",
+    "IT",
+    "SG",
+    "TH",
+    "CN"
+   ],
+   "refs": [
+    "A122"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "CS6",
+   "par": [
+    "CS"
+   ],
+   "label": "ROG licence royalty",
+   "kind": "model",
+   "c": [
+    "SG"
+   ],
+   "refs": [
+    "S201",
+    "A206"
+   ],
+   "detail": "Modelled 2 Dec: 5.6% of P_net on Black × ROG cans (50% of Singapore volume); Singapore payback 43 → 46, portfolio 35 → 36",
+   "missing": false,
+   "infv": {
+    "ES": 0,
+    "IT": 0,
+    "SG": 1.25,
+    "ALL": 0.1
+   }
+  },
+  {
+   "id": "EM1",
+   "par": [
+    "EMd"
+   ],
+   "label": "Exclusive importer route",
+   "kind": "matrix",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A123"
+   ],
+   "detail": "Importer/distributor scores 4.3 (team member); team to confirm (I02)",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "EM2",
+   "par": [
+    "EMd"
+   ],
+   "label": "Subsidiary cost",
+   "kind": "matrix",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A124"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "EM3",
+   "par": [
+    "EMd"
+   ],
+   "label": "Exporting entity",
+   "kind": "matrix",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A94"
+   ],
+   "detail": "9MM Europe exports (team, I03)",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "CR1",
+   "par": [
+    "CR"
+   ],
+   "label": "€500k, 15% ROI, 36 months",
+   "kind": "rule",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "S01"
+   ],
+   "detail": "Company file §10 – defines the test",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "CR2",
+   "par": [
+    "CR"
+   ],
+   "label": "Capital I and payback method",
+   "kind": "rule",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A162"
+   ],
+   "detail": "I = peak cash need; payback = first month cumulative cash ≥ 0 (team method)",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "CR3",
+   "par": [
+    "CR"
+   ],
+   "label": "Payback clock start",
+   "kind": "rule",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A169"
+   ],
+   "detail": "All three launch in month 1, so model month and own launch coincide; per-country vs portfolio reading still open (I87)",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "CV1",
+   "par": [
+    "CV"
+   ],
+   "label": "New accounts per month",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A115",
+    "A186",
+    "A182"
+   ],
+   "detail": "55 ES / 42 IT / 8 SG a month – credible band (A175–A177)",
+   "missing": false,
+   "infv": {
+    "ES": 2.11,
+    "IT": 3.62,
+    "SG": 4.42,
+    "ALL": 2.72
+   }
+  },
+  {
+   "id": "CV3",
+   "par": [
+    "CV"
+   ],
+   "label": "Sell-through 60 cans (Italy 30.3)",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A116",
+    "A188"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": {
+    "ES": 2.3,
+    "IT": 4.02,
+    "SG": 4.61,
+    "ALL": 2.96
+   }
+  },
+  {
+   "id": "CV4",
+   "par": [
+    "CV"
+   ],
+   "label": "Churn 2% a month",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A184"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": {
+    "ES": 0.32,
+    "IT": 0.85,
+    "SG": 1.13,
+    "ALL": 0.51
+   }
+  },
+  {
+   "id": "CV5",
+   "par": [
+    "CV"
+   ],
+   "label": "Opening order and ramp",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A116"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": {
+    "ES": 0.01,
+    "IT": 0.03,
+    "SG": 0.0,
+    "ALL": 0.0
+   }
+  },
+  {
+   "id": "CV6",
+   "par": [
+    "CV"
+   ],
+   "label": "Singapore launch month",
+   "kind": "model",
+   "c": [
+    "SG"
+   ],
+   "refs": [
+    "A193",
+    "A171"
+   ],
+   "detail": "Month 1 soft launch, non-halal until ≈ month 7 (A193); ±6 months shown",
+   "missing": false,
+   "infv": {
+    "ES": 0.03,
+    "IT": 0.04,
+    "SG": 5.72,
+    "ALL": 0.48
+   }
+  },
+  {
+   "id": "CC3",
+   "par": [
+    "CC"
+   ],
+   "label": "VAT / GST",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "S131",
+    "A16"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": {
+    "ES": 1.15,
+    "IT": 1.86,
+    "SG": 0.98,
+    "ALL": 1.32
+   }
+  },
+  {
+   "id": "CC4",
+   "par": [
+    "CC"
+   ],
+   "label": "Retailer margin 30%",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A113"
+   ],
+   "detail": "Mid-point assumption; UK/US benchmark only (I56)",
+   "missing": false,
+   "infv": {
+    "ES": 2.87,
+    "IT": 4.47,
+    "SG": 5.19,
+    "ALL": 3.48
+   }
+  },
+  {
+   "id": "CC5",
+   "par": [
+    "CC"
+   ],
+   "label": "Distributor margin 25%",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A113"
+   ],
+   "detail": "Mid-point assumption (I56)",
+   "missing": false,
+   "infv": {
+    "ES": 2.22,
+    "IT": 3.46,
+    "SG": 4.01,
+    "ALL": 2.7
+   }
+  },
+  {
+   "id": "CC6",
+   "par": [
+    "CC"
+   ],
+   "label": "Italy sugar tax",
+   "kind": "model",
+   "c": [
+    "IT"
+   ],
+   "refs": [
+    "S64",
+    "S133",
+    "A137"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": {
+    "ES": 0.0,
+    "IT": 0.1,
+    "SG": 0.0,
+    "ALL": 0.02
+   }
+  },
+  {
+   "id": "CC8",
+   "par": [
+    "CC"
+   ],
+   "label": "Variable selling 4%",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "S01",
+    "A03"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": {
+    "ES": 0.29,
+    "IT": 0.44,
+    "SG": 0.43,
+    "ALL": 0.34
+   }
+  },
+  {
+   "id": "CC9",
+   "par": [
+    "CC"
+   ],
+   "label": "Losses 3%",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "S01",
+    "A02"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": {
+    "ES": 0.12,
+    "IT": 0.18,
+    "SG": 0.16,
+    "ALL": 0.14
+   }
+  },
+  {
+   "id": "CC10",
+   "par": [
+    "CC"
+   ],
+   "label": "Production cost €0.40",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "S01",
+    "A01"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": {
+    "ES": 3.89,
+    "IT": 5.8,
+    "SG": 5.6,
+    "ALL": 4.52
+   }
+  },
+  {
+   "id": "CC11",
+   "par": [
+    "CC"
+   ],
+   "label": "Road freight (full truck)",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT"
+   ],
+   "refs": [
+    "A97",
+    "S115"
+   ],
+   "detail": "No carrier quote (I17)",
+   "missing": false,
+   "infv": {
+    "ES": 0.34,
+    "IT": 0.22,
+    "SG": 0.0,
+    "ALL": 0.3
+   }
+  },
+  {
+   "id": "CC12",
+   "par": [
+    "CC"
+   ],
+   "label": "Groupage / part-load rates",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT"
+   ],
+   "refs": [
+    "A159"
+   ],
+   "detail": "€0.06 / €0.10 unsourced (team member)",
+   "missing": false,
+   "infv": {
+    "ES": 0.03,
+    "IT": 0.17,
+    "SG": 0.0,
+    "ALL": 0.07
+   }
+  },
+  {
+   "id": "CC13",
+   "par": [
+    "CC"
+   ],
+   "label": "Singapore freight (20ft container)",
+   "kind": "model",
+   "c": [
+    "SG"
+   ],
+   "refs": [
+    "A163",
+    "A203",
+    "S155"
+   ],
+   "detail": "€0.075 per can (rail + 20ft container, importer pays under FCA) deducted from P_net, plus the BCRS fee €0.022 (A195)",
+   "missing": false,
+   "infv": {
+    "ES": 0,
+    "IT": 0,
+    "SG": 1.4,
+    "ALL": 0.12
+   }
+  },
+  {
+   "id": "CC14",
+   "par": [
+    "CC"
+   ],
+   "label": "Trade discount grid",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A154"
+   ],
+   "detail": "Moves the list price only, not contribution",
+   "missing": false,
+   "infv": {
+    "ES": 0,
+    "IT": 0,
+    "SG": 0,
+    "ALL": 0
+   }
+  },
+  {
+   "id": "CH1",
+   "par": [
+    "CF"
+   ],
+   "label": "Export manager salary",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "S139",
+    "A140"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": {
+    "ES": 0.81,
+    "IT": 0.91,
+    "SG": 0.0,
+    "ALL": 0.74
+   }
+  },
+  {
+   "id": "CH2",
+   "par": [
+    "CF"
+   ],
+   "label": "Employer charges 45%",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A126"
+   ],
+   "detail": "Payroll simulation to confirm",
+   "missing": false,
+   "infv": {
+    "ES": 0.11,
+    "IT": 0.13,
+    "SG": 0.0,
+    "ALL": 0.1
+   }
+  },
+  {
+   "id": "CH3",
+   "par": [
+    "CF"
+   ],
+   "label": "Travel",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A128"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": {
+    "ES": 0.06,
+    "IT": 0.17,
+    "SG": 0.56,
+    "ALL": 0.14
+   }
+  },
+  {
+   "id": "CM1",
+   "par": [
+    "CF"
+   ],
+   "label": "Seed marketing budgets",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A132"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": {
+    "ES": 0.56,
+    "IT": 1.4,
+    "SG": 2.41,
+    "ALL": 0.96
+   }
+  },
+  {
+   "id": "CM2",
+   "par": [
+    "CF"
+   ],
+   "label": "Account-opening cost",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A130"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": {
+    "ES": 0.37,
+    "IT": 0.82,
+    "SG": 0.4,
+    "ALL": 0.48
+   }
+  },
+  {
+   "id": "CM3",
+   "par": [
+    "CF"
+   ],
+   "label": "Product adaptations",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A131",
+    "A164"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": {
+    "ES": 0.04,
+    "IT": 0.07,
+    "SG": 0.48,
+    "ALL": 0.11
+   }
+  },
+  {
+   "id": "CM4",
+   "par": [
+    "CF"
+   ],
+   "label": "Marketing from year 4",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A151"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": {
+    "ES": 0.08,
+    "IT": 0.51,
+    "SG": 1.03,
+    "ALL": 0.25
+   }
+  },
+  {
+   "id": "CK1",
+   "par": [
+    "CF"
+   ],
+   "label": "Risk register costs",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A134",
+    "A199",
+    "A200",
+    "A208",
+    "A209"
+   ],
+   "detail": "22 risks; 3-year charge €77.6k incl. cyber (R24) and co-packer capacity (R25), added 7 Dec 2026",
+   "missing": false,
+   "infv": {
+    "ES": 0.21,
+    "IT": 0.29,
+    "SG": 0.42,
+    "ALL": 0.25
+   }
+  },
+  {
+   "id": "CK7",
+   "par": [
+    "CF"
+   ],
+   "label": "Cyber risk (R24)",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A208",
+    "S206",
+    "S207",
+    "S208"
+   ],
+   "detail": "10% × €100k over 36 months; €6k mitigation (call-back on bank details, 2FA, backups, cyber cover) → 2% × €25k. Charged by volume share",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "CK8",
+   "par": [
+    "CF"
+   ],
+   "label": "Co-packer capacity (R25)",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A209",
+    "S108"
+   ],
+   "detail": "Missed run → stock-out: 20% × €33k; €4k mitigation (capacity clause, backup co-packer trial) → 5%. Capacity not yet confirmed (I104)",
+   "missing": false,
+   "infv": null
+  },
+  {
+   "id": "CK4",
+   "par": [
+    "CF"
+   ],
+   "label": "Uncosted items",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "S195"
+   ],
+   "detail": "L/C fees only; product liability now in R14 (€3k a year), trademarks filed by parent legal (A194)",
+   "missing": true,
+   "infv": {
+    "ES": 0.23,
+    "IT": 0.44,
+    "SG": 0.95,
+    "ALL": 0.39
+   }
+  },
+  {
+   "id": "CW1",
+   "par": [
+    "CW"
+   ],
+   "label": "Stock + receivables days",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A160"
+   ],
+   "detail": "",
+   "missing": false,
+   "infv": {
+    "ES": 0.76,
+    "IT": 0.76,
+    "SG": 0.32,
+    "ALL": 0.7
+   }
+  },
+  {
+   "id": "XC1",
+   "par": [
+    "XC"
+   ],
+   "label": "Shared export manager",
+   "kind": "couple",
+   "c": [
+    "ES",
+    "IT"
+   ],
+   "refs": [
+    "A161"
+   ],
+   "detail": "Spain and Italy split one €93k manager by volume; Singapore adds travel only, the importer does the field work (A193)",
+   "missing": false,
+   "infv": {
+    "ES": 5.5,
+    "IT": 15,
+    "SG": 0,
+    "ALL": 9
+   }
+  },
+  {
+   "id": "XC2",
+   "par": [
+    "XC"
+   ],
+   "label": "€500k envelope",
+   "kind": "couple",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "S01",
+    "A162",
+    "A167"
+   ],
+   "detail": "Capital Spain €125k + Italy €105k + Singapore €55k = €285k; portfolio peak €270k (troughs in different months); low case peak €479k, inside €500k",
+   "missing": false,
+   "infv": {
+    "ES": 2,
+    "IT": 2,
+    "SG": 1,
+    "ALL": 3
+   }
+  },
+  {
+   "id": "XC3",
+   "par": [
+    "XC"
+   ],
+   "label": "Gates: A, B and 7-Eleven",
+   "kind": "couple",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A193",
+    "A133",
+    "A185"
+   ],
+   "detail": "All three launch in month 1; Gate B (month 12) continue ≥ 60% / exit < 40%; a 7-Eleven listing by month 13 moves portfolio payback 36 → 34",
+   "missing": false,
+   "infv": {
+    "ES": 0,
+    "IT": 0,
+    "SG": 13.9,
+    "ALL": 1.8
+   }
+  },
+  {
+   "id": "CM5",
+   "par": [
+    "CF"
+   ],
+   "label": "Contract drafting (parent legal)",
+   "kind": "model",
+   "c": [
+    "ES",
+    "IT",
+    "SG"
+   ],
+   "refs": [
+    "A194"
+   ],
+   "detail": "Done by the parent group legal department: no new cash; €12k memo if outside counsel is needed",
+   "missing": false,
+   "infv": {
+    "ES": 0.3,
+    "IT": 0.5,
+    "SG": 1.1,
+    "ALL": 0.45
+   }
+  }
+ ],
+ "REG": {
+  "A01": [
+   "Y",
+   "Every export can is newly produced at €0.40; the existing 200k and new"
+  ],
+  "A02": [
+   "Y",
+   "Losses on the cost side only: cans produced = cans sold × 1.03"
+  ],
+  "A03": [
+   "Y",
+   "4% variable sales expense applied to net price, i.e. revenue after the"
+  ],
+  "A109": [
+   "Y",
+   "Thailand: foreign-owned wholesale is restricted unless each store has "
+  ],
+  "A113": [
+   "R",
+   "Market forecast: retailer margin 30% of shelf price excl. VAT and distributor m"
+  ],
+  "A115": [
+   "R",
+   "Account model: 20 (ES), 18 (IT), 8 (SG) new accounts a month × competitive position"
+  ],
+  "A116": [
+   "R",
+   "Sell-through 40 / 60 / 80 cans per account per month and churn 5 / 3 /"
+  ],
+  "A119": [
+   "R",
+   "Singapore target shelf price S$2.90 incl. GST (parity with Red Bull re"
+  ],
+  "A121": [
+   "Y",
+   "Competitive scores (7 criteria, 1–5 vs leaders) and country-spe"
+  ],
+  "A122": [
+   "Y",
+   "Two-axis matrix bands at thirds of the 1–5 scale: High ≥ 3.67, Low < 2"
+  ],
+  "A123": [
+   "Y",
+   "Entry-mode scoring weights: capital 20%, fixed cost vs payback 20%, sp"
+  ],
+  "A124": [
+   "R",
+   "Own sales subsidiary would add ~€120k fixed cost a year"
+  ],
+  "A126": [
+   "R",
+   "Export manager in Paris: €50k gross + €5k bonus, French employer charg"
+  ],
+  "A128": [
+   "R",
+   "Travel: 6 trips × €600 a year to Spain and Italy, 2 × €2,500 to Singap"
+  ],
+  "A130": [
+   "R",
+   "Account-opening cost a ≈ €35: one free case at cost + €12 POS kit + €1"
+  ],
+  "A131": [
+   "R",
+   "Product adaptations ≈ €26k one-off (artwork, Body sugar cut, ashwagand"
+  ],
+  "A132": [
+   "Y",
+   "Seed marketing budgets (distributor launch, sampling, gaming/ROG, gym,"
+  ],
+  "A133": [
+   "Y",
+   "Month-12 gate: continue if active accounts ≥ 60% of base, exit below 4"
+  ],
+  "A134": [
+   "Y",
+   "Risk register: 16 risks with judgement probabilities and costs; P band"
+  ],
+  "A137": [
+   "Y",
+   "Italy sugar tax €10/hl on Active Body (35% of the mix) from 2027, paid"
+  ],
+  "A140": [
+   "Y",
+   "Export manager gross salary set at the Hays 2026 median €59.4k (+€5k b"
+  ],
+  "A145": [
+   "Y",
+   "Spain competitor benchmark: Red Bull for the price score (same 250 ml "
+  ],
+  "A147": [
+   "Y",
+   "Singapore range = Active Mind + Black × ROG (replacing Active Body). R"
+  ],
+  "A151": [
+   "R",
+   "Financial model: marketing from launch year 4 held at the launch-year-3 level"
+  ],
+  "A154": [
+   "Y",
+   "Trade discount grid re-based on importer orders: C (1–4 pallets) 0%, D"
+  ],
+  "A159": [
+   "Y",
+   "Financial-model logistics by monthly volume: ≥ 20,000 cans → full-truck L (Ste"
+  ],
+  "A16": [
+   "R",
+   "Indicative VAT/GST rates: Italy 22%, Spain 21%, China 13%, Thailand 7%"
+  ],
+  "A160": [
+   "Y",
+   "Financial-model working capital = 45 days of stock at cost + 30 days receivabl"
+  ],
+  "A161": [
+   "Y",
+   "Financial-model HR basis 2: Spain and Italy carry the export manager (€93.4k,"
+  ],
+  "A162": [
+   "Y",
+   "Financial-model capital I per market = base-case peak cash need (first 60 mont"
+  ],
+  "A163": [
+   "Y",
+   "Singapore P_net in the financial model = market-forecast distributor landed cost less €0.11"
+  ],
+  "A164": [
+   "Y",
+   "The financial model adds contract drafting €4k per market and Singapore other recu"
+  ],
+  "A167": [
+   "Y",
+   "Fourth financial-model scenario: low case with the contract minimum (A156) – e"
+  ],
+  "A168": [
+   "Y",
+   "Selling non-halal-certified cans in Singapore before certification is "
+  ],
+  "A169": [
+   "Y",
+   "In the phased plan (Singapore launch month 13) the halal lead time (≈ "
+  ],
+  "A170": [
+   "R",
+   "Halal overlap with 9MM's Singapore target: Muslims ≈ 20% of residents "
+  ],
+  "A171": [
+   "Y",
+   "Singapore soft launch in month 1 (non-halal, certification started at "
+  ],
+  "A182": [
+   "Y",
+   "Spain and Italy base gross new accounts raised to the credible band (A"
+  ],
+  "A184": [
+   "Y",
+   "Base churn 2%/month (21.5%/yr), low case 3%, high case 1.5%; Financial model s"
+  ],
+  "A185": [
+   "Y",
+   "Singapore chain-listing gate: 7-Eleven ≈450 stores (Cheers + FairPrice"
+  ],
+  "A186": [
+   "Y",
+   "Spain base gross new accounts raised from 37 to 55 a month (≈7.5 net p"
+  ],
+  "A188": [
+   "Y",
+   "Option D adopted as base (team decision, 1 Dec): Italy sell-through multiplier"
+  ],
+  "A192": [
+   "Y",
+   "Singapore range = Active Body after the sugar cut (< 5 g/100 ml, Nutri"
+  ],
+  "A193": [
+   "Y",
+   "Singapore soft launch in month 1 with no extra people: the importer do"
+  ],
+  "A194": [
+   "Y",
+   "Contract drafting for the three distributor/importer contracts (€4k ea"
+  ],
+  "A199": [
+   "Y",
+   "Ashwagandha (company file §8, expert review of 1 Dec 2026): Active Mind uses a compli"
+  ],
+  "A200": [
+   "Y",
+   "Shelf life 24 months from production (company file §7 as corrected on 1 Dec 2026)"
+  ],
+  "A49": [
+   "Y",
+   "Food-taste similarity to France (Kohler & Wunderlich dataset) used as "
+  ],
+  "A50": [
+   "Y",
+   "Primary weighting: category weights split across criteria; equal weigh"
+  ],
+  "A51": [
+   "Y",
+   "Category weights justified by their link to the profit formula (price,"
+  ],
+  "A52": [
+   "R",
+   "Draft score thresholds (1–5 bands) set by judgement; to be checked aga"
+  ],
+  "A55": [
+   "Y",
+   "Hofstede scores: use the 2023 values from The Culture Factor (individu"
+  ],
+  "A56": [
+   "Y",
+   "Language score: 5 = English/French usable; 4 = Romance language, Latin"
+  ],
+  "A60": [
+   "R",
+   "Market size uses mixed bases: grocery-retail data for Italy/Spain (sca"
+  ],
+  "A62": [
+   "Y",
+   "Thailand product-compliance gate: Conditional – 70 mg caffeine per can"
+  ],
+  "A67": [
+   "Y",
+   "Italy's Coface rating taken as B (Spanish press, late 2025); this driv"
+  ],
+  "A69": [
+   "Y",
+   "China product gate: Fail as formulated – 9MM's 28 mg/100 ml caffeine i"
+  ],
+  "A71": [
+   "Y",
+   "Legal-entry gate reworded: routine importer paperwork = 'Conditional p"
+  ],
+  "A74": [
+   "R",
+   "Local price = average of a three-item basket per 250 ml (leader, secon"
+  ],
+  "A75": [
+   "R",
+   "Consumption per capita derived as market value ÷ basket price per litr"
+  ],
+  "A78": [
+   "Y",
+   "China removed from the scoring (failed product gate) and shown in red;"
+  ],
+  "A79": [
+   "Y",
+   "Payment risk (days) replaced by Coface business-climate rating (A1 = 5"
+  ],
+  "A81": [
+   "Y",
+   "Market size re-banded as share of the market 9MM needs for its base-ca"
+  ],
+  "A87": [
+   "Y",
+   "Currency risk scored from 1-year volatility of daily ECB rates (std. d"
+  ],
+  "A94": [
+   "Y",
+   "EORI for the exporting entity now; REX registration before the EU–Thai"
+  ],
+  "A95": [
+   "Y",
+   "Matrix duty criterion: Italy, Spain, Singapore 0% → 5; Thailand 30% → "
+  ],
+  "A97": [
+   "R",
+   "L per can: Italy €0.020, Spain €0.037–0.047 (DAP, full truck); Asia ≈ "
+  ],
+  "A98": [
+   "Y",
+   "Matrix transit criterion: Italy ~2, Spain ~3, Singapore ~50, Thailand "
+  ],
+  "S01": [
+   "G",
+   "9MM – Company file"
+  ],
+  "S100": [
+   "Y",
+   "Import procedures – dutiable goods"
+  ],
+  "S105": [
+   "Y",
+   "EFTA–Thailand FTA, Annex II Appendix 1 – Thailand tariff schedule (bas"
+  ],
+  "S112": [
+   "Y",
+   "Slovenia to Singapore by container ship"
+  ],
+  "S115": [
+   "Y",
+   "European road freight rate benchmark Q1–Q3 2026"
+  ],
+  "S123": [
+   "Y",
+   "FAQ – Minimum capital for retail and wholesale (Foreign Business Act L"
+  ],
+  "S128": [
+   "Y",
+   "Trademark costs and timelines in Singapore and Thailand"
+  ],
+  "S131": [
+   "Y",
+   "Tipos impositivos en el IVA 2026"
+  ],
+  "S133": [
+   "Y",
+   "Budget Bill: another six-month delay on the way for the Sugar and Plas"
+  ],
+  "S139": [
+   "Y",
+   "Salary guide 2026 – export zone manager (France), median €59.4k"
+  ],
+  "S141": [
+   "Y",
+   "EUIPO eSearch records 010102226, 008454688 (3D shape, 9MM Suisse SA) a"
+  ],
+  "S143": [
+   "R",
+   "Supermarket price listings: Mercadona Red Bull 250 ml €1.69, Monster 5"
+  ],
+  "S155": [
+   "R",
+   "LCL freight rate guides 2026"
+  ],
+  "S157": [
+   "Y",
+   "Singapore – mandatory nutrition labelling and advertising prohibitions"
+  ],
+  "S158": [
+   "Y",
+   "What are the permitted sweetening agents in Singapore?"
+  ],
+  "S161": [
+   "Y",
+   "MUIS – About Halal certification; ask.gov.sg MUIS answers ('Halal cert"
+  ],
+  "S195": [
+   "Y",
+   "Product liability insurance cost benchmarks for small food and beverag"
+  ],
+  "S196": [
+   "Y",
+   "Expert review (1 Dec 2026): (1) ashwagandha is used i"
+  ],
+  "S21": [
+   "Y",
+   "Global Brand Database search: brand name = '9MM' (exact), 56 results, "
+  ],
+  "S50": [
+   "Y",
+   "Hofstede country scores (France, Italy, Spain, China, Thailand, Singap"
+  ],
+  "S52": [
+   "R",
+   "Corruption Perceptions Index 2025 (country table)"
+  ],
+  "S53": [
+   "R",
+   "2026 International IP Index – rankings"
+  ],
+  "S66": [
+   "Y",
+   "GB 2760-2024 National food safety standard – Standard for the use of f"
+  ],
+  "S69": [
+   "Y",
+   "Thai FDA Order 185/2534 on caffeine-containing beverages"
+  ],
+  "S77": [
+   "Y",
+   "Coface country risk files: Italy, Spain, China, Thailand, Singapore"
+  ],
+  "S86": [
+   "Y",
+   "Retail price checks: FairPrice / foodpanda (SG), El Corte Inglés (ES),"
+  ],
+  "S93": [
+   "Y",
+   "ECB euro reference rates THB and SGD, daily 1999–19 Nov 2026 (file ECB"
+  ],
+  "S94": [
+   "Y",
+   "World Population Prospects"
+  ],
+  "S197": [
+   "Y",
+   "Spain shelf-price scan: Celsius, NOCCO, Monster, Red Bull (Findit/retailers)"
+  ],
+  "S198": [
+   "Y",
+   "Italy shelf-price scan: Red Bull Carrefour €1.59, Esselunga €1.65, Coop €1.34"
+  ],
+  "S199": [
+   "Y",
+   "Singapore shelf-price scan (FairPrice): Red Bull S$2.80 a can, Monster S$2.95"
+  ],
+  "S201": [
+   "Y",
+   "The Licensing Letter: food/beverage royalty average 5.6% (range 1–10%)"
+  ],
+  "A206": [
+   "Y",
+   "ROG royalty 5.6% of P_net on 50% of Singapore cans"
+  ],
+  "A203": [
+   "Y",
+   "Singapore ships by 20ft container (group decision, 2 Dec 2026; feasibl"
+  ],
+  "A208": [
+   "",
+   "Cyber risk R24: 10% chance over 36 months of a €100k loss (payment-div"
+  ],
+  "A209": [
+   "",
+   "Co-packer capacity risk R25: 20% chance over 36 months of a missed run"
+  ],
+  "S108": [
+   "Y",
+   "Designyourdrink GmbH – legal notice"
+  ],
+  "S206": [
+   "Y",
+   "LUCY – Light Upon Cyber Insurance, 2026 edition"
+  ],
+  "S207": [
+   "Y",
+   "2025 Internet Crime Report"
+  ],
+  "S208": [
+   "Y",
+   "Hiscox: cyber attacks cost small firms USD $52,000 (Hiscox Cyber Readi"
+  ],
+  "S64": [
+   "Y",
+   "The Italian Government defers the Plastic Tax and Sugar Tax (CdM 14 Oc"
+  ]
+ },
+ "COUNTRY": {
+  "ES": [
+   "Spain",
+   "Staged Go",
+   "Return 295% · payback 31 mo"
+  ],
+  "IT": [
+   "Italy",
+   "Staged Go",
+   "Return 119% · payback 44 mo"
+  ],
+  "SG": [
+   "Singapore",
+   "Soft launch",
+   "Return 97% · payback 46 mo"
+  ],
+  "TH": [
+   "Thailand",
+   "No-Go phase 1",
+   "Price gap, duty, 50 mg"
+  ],
+  "CN": [
+   "China",
+   "No-Go",
+   "Fails product gate"
+  ]
+ },
+ "CHECKED": [
+  "S01"
+ ],
+ "INFSRC": "Line widths: change in payback (months) for a ±10% move in each input, one at a time, on the workbook run of 1 Dec 2026 with the corrected ashwagandha and shelf-life inputs (base portfolio payback 35.4 months, fractional)."
+}
